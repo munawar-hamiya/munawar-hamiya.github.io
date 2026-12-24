@@ -5,67 +5,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Munawar Khan | Music and Interests</title>
+    <title>Misc | Munawar Khan</title>
+    <meta name="description" content="Mathematics, music and cats: Borromean rings, a Morse function you can flood, the bansuri and the rubab.">
+    <link rel="canonical" href="https://munawar-hamiya.github.io/misc.html">
+
+    <meta property="og:title" content="Misc | Munawar Khan">
+    <meta property="og:description" content="Mathematics, music and cats: Borromean rings, a Morse function you can flood, the bansuri and the rubab.">
+    <meta property="og:image" content="https://munawar-hamiya.github.io/images/share.jpg">
+    <meta property="og:url" content="https://munawar-hamiya.github.io/misc.html">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="favicon.png">
+    <script defer src="js/rings.js"></script>
+    <script defer src="js/morse.js"></script>
+
+    <!-- Google structured information -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Munawar Khan",
+    "alternateName": "Munawar Hamiya",
+    "url": "https://munawar-hamiya.github.io/",
+    "image": "https://munawar-hamiya.github.io/images/share.jpg",
+    "alumniOf": [
+        {
+            "@type": "CollegeOrUniversity",
+            "name": "International Centre for Theoretical Physics",
+            "alternateName": "ICTP"
+        },
+        {
+            "@type": "CollegeOrUniversity",
+            "name": "Lahore University of Management Sciences",
+            "alternateName": "LUMS"
+        },
+        {
+            "@type": "CollegeOrUniversity",
+            "name": "Sukkur IBA University",
+            "alternateName": "SIBA"
+        }
+    ],
+    "homeLocation": {
+        "@type": "Place",
+        "name": "Hunza"
+    },
+    "knowsAbout": [
+        "Mathematics",
+        "Topology",
+        "Geometry",
+        "Algebra",
+        "Discrete Morse Theory",
+        "Mathematical Music Theory",
+        "Music",
+        "Rubab",
+        "Bansuri"
+    ],
+    "sameAs": [
+        "https://www.youtube.com/@munawarhamiya8194",
+        "https://www.instagram.com/music_munawar/"
+    ]
+}
+    </script>
 </head>
 
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
     <nav aria-label="Main navigation">
+        <a class="home" href="index.html">Munawar Khan</a>
         <a href="index.html">About Me</a>
         <a href="research.html">Research</a>
         <a href="cv.html">CV</a>
-        <a href="misc.html" class="active">Misc</a>
+        <a href="misc.html" aria-current="page">Misc</a>
     </nav>
 
-    <main>
+    <div class="rings">
+        <div>
+            <h1 style="font-size: clamp(3.2rem, 7.4vw, 6rem)">Mathematics, music and cats</h1>
+            <p class="caption lead" aria-live="polite">The three things I love, drawn as Borromean rings. No two of them are linked, yet the three hold together. Take one away:</p>
+            <div class="controls">
+                <button type="button" data-ring="mathematics" aria-pressed="false">mathematics</button>
+                <button type="button" data-ring="music" aria-pressed="false">music</button>
+                <button type="button" data-ring="cats" aria-pressed="false">cats</button>
+            </div>
+        </div>
 
-        <section>
-            <h1>Misc</h1>
+        <svg viewBox="0 0 720 600" role="img" aria-label="Three rings labelled mathematics, music and cats, woven as Borromean rings">
+            <g data-ring="cats">
+                <circle cx="438" cy="349" r="150" stroke="#2b7043"/>
+                <text x="490" y="420">cats</text>
+            </g>
+            <g data-ring="music">
+                <circle class="gap" cx="282" cy="349" r="150"/>
+                <circle cx="282" cy="349" r="150" stroke="#9a2318"/>
+                <text x="230" y="420">music</text>
+            </g>
+            <g data-ring="mathematics">
+                <circle class="gap" cx="360" cy="214" r="150"/>
+                <circle cx="360" cy="214" r="150" stroke="#143a4a"/>
+                <text x="360" y="142">mathematics</text>
+            </g>
+            <!-- The cats ring passes back over the mathematics ring at two crossings. -->
+            <g data-ring="cats">
+                <path class="over gap" d="M 291.65 381.90 A 150 150 0 0 1 293.34 309.34 M 475.99 203.89 A 150 150 0 0 1 539.67 238.71"/>
+                <path class="over" d="M 292.25 384.45 A 150 150 0 0 1 294.05 306.82 M 473.45 203.25 A 150 150 0 0 1 541.58 240.50" stroke="#2b7043"/>
+            </g>
+        </svg>
+    </div>
+</header>
 
+<main id="main">
+
+    <section id="mathematics">
+        <div class="morse">
+            <div>
+                <h2>Mathematics</h2>
+                <p>
+                    Morse theory learns the shape of a space from the few places where a height
+                    function changes character. This island is invented, but you can flood it and
+                    watch its topology change.
+                </p>
+                <label for="level">Raise the water</label>
+                <input id="level" type="range" min="1" max="100" value="44">
+                <output for="level">2 bodies of water, 2 islands</output>
+                <p>
+                    The Betti number <i>b</i><sub>0</sub> counts the bodies of water, sea included, and
+                    <i>b</i><sub>1</sub> the islands. They only change when the water passes a
+                    <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#143a4a"/></svg>pit</span>, a
+                    <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="#143a4a" stroke-width="4"/></svg>pass</span> or a
+                    <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L15.5 15 L0.5 15 Z" fill="#143a4a"/></svg>summit</span>.
+                </p>
+                <p><a href="research.html#configuration-spaces">See where I use the discrete version</a></p>
+            </div>
+            <canvas width="1152" height="864" role="img" aria-label="Contour map of an invented island, flooded up to the chosen water level"></canvas>
+        </div>
+    </section>
+
+    <div class="pair dark short" id="music">
+        <img src="images/bansuri-detail-1280.jpg" srcset="images/bansuri-detail-720.jpg 720w, images/bansuri-detail-1280.jpg 1280w" sizes="(max-width: 900px) 100vw, 50vw" width="1280" height="853" alt="Close view of Munawar Khan’s hands on a bamboo bansuri bound with red and black thread" style="object-position: 50% 50%" loading="lazy">
+        <div class="words">
             <h2>Music</h2>
-
             <p>
-                Outside mathematics, I enjoy playing and exploring music.
-                It has always been an important part of my life alongside
-                my interest in mathematics.
+                Outside mathematics, I enjoy playing and exploring music on the bansuri and
+                the rubab. Some of my recordings and projects are here:
             </p>
-
-            <p>
-                Some of my musical recordings and projects can be found here:
+            <p class="inline-links">
+                <a href="https://www.youtube.com/@munawarhamiya8194" target="_blank" rel="noopener">YouTube</a>
+                <a href="https://www.instagram.com/music_munawar/" target="_blank" rel="noopener">Instagram</a>
+                <a href="index.html">Play Baig-e-Dani</a>
             </p>
+        </div>
+    </div>
 
-            <p>
-                <a
-                    href="https://www.youtube.com/@munawarhamiya8194"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    YouTube
-                </a>
+    <div class="pair" id="cats">
+        <div class="words">
+            <h2>Cats</h2>
+            <p>One on my arm, one on the stairs. Two more are out walking on <a href="research.html#configuration-spaces">a graph</a>.</p>
+            <p>I also enjoy programming, and learning about topics beyond my main field of study.</p>
+        </div>
+        <img src="images/munawar-kitten-1280.jpg" srcset="images/munawar-kitten-720.jpg 720w, images/munawar-kitten-1280.jpg 1280w" sizes="(max-width: 900px) 100vw, 50vw" width="1280" height="1273" alt="Munawar Khan playing the bansuri on a staircase with a ginger and white kitten resting on his arm, and a black and white cat on the stairs behind" style="object-position: 50% 40%" loading="lazy">
+    </div>
+</main>
 
-                <br>
-
-                <a
-                    href="https://www.instagram.com/music_munawar/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Instagram
-                </a>
-            </p>
-
-            <h2>Other Interests</h2>
-
-            <p>
-                I enjoy mathematics, music, cats, programming, and learning
-                about topics beyond my main field of study.
-            </p>
-        </section>
-
-    </main>
+<footer class="bottom" id="contact">
+    <p class="mail">munawarhamiya8 [at] gmail [dot] com</p>
+    <p>Trieste, Italy</p>
+</footer>
 
 </body>
 

@@ -1,59 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Research | Munawar Khan</title>
+    <meta name="description" content="Research by Munawar Khan: configuration spaces of graphs, discrete Morse theory, link invariants from Drinfeld doubles, and mathematical music theory.">
+    <link rel="canonical" href="https://munawar-hamiya.github.io/research.html">
+
+    <meta property="og:title" content="Research | Munawar Khan">
+    <meta property="og:description" content="Research by Munawar Khan: configuration spaces of graphs, discrete Morse theory, link invariants from Drinfeld doubles, and mathematical music theory.">
+    <meta property="og:image" content="https://munawar-hamiya.github.io/images/share.jpg">
+    <meta property="og:url" content="https://munawar-hamiya.github.io/research.html">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="favicon.png">
-
-    <!-- MathJax -->
-    <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']]
-      }
-    };
-    </script>
-
-    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
+    <script defer src="js/cats.js"></script>
 
     <!-- Google structured information -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Munawar Khan",
-      "alternateName": "Munawar Hamiya",
-
-      "affiliation": [
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Munawar Khan",
+    "alternateName": "Munawar Hamiya",
+    "url": "https://munawar-hamiya.github.io/",
+    "image": "https://munawar-hamiya.github.io/images/share.jpg",
+    "alumniOf": [
         {
-          "@type": "Organization",
-          "name": "International Centre for Theoretical Physics",
-          "alternateName": "ICTP"
+            "@type": "CollegeOrUniversity",
+            "name": "International Centre for Theoretical Physics",
+            "alternateName": "ICTP"
         },
         {
-          "@type": "Organization",
-          "name": "Lahore University of Management Sciences",
-          "alternateName": "LUMS"
+            "@type": "CollegeOrUniversity",
+            "name": "Lahore University of Management Sciences",
+            "alternateName": "LUMS"
         },
         {
-          "@type": "Organization",
-          "name": "Sukkur IBA University",
-          "alternateName": "SIBA"
+            "@type": "CollegeOrUniversity",
+            "name": "Sukkur IBA University",
+            "alternateName": "SIBA"
         }
-      ],
-
-      "homeLocation": {
+    ],
+    "homeLocation": {
         "@type": "Place",
         "name": "Hunza"
-      },
-
-      "knowsAbout": [
+    },
+    "knowsAbout": [
         "Mathematics",
         "Topology",
         "Geometry",
@@ -63,160 +59,202 @@
         "Music",
         "Rubab",
         "Bansuri"
-      ]
-    }
+    ],
+    "sameAs": [
+        "https://www.youtube.com/@munawarhamiya8194",
+        "https://www.instagram.com/music_munawar/"
+    ]
+}
     </script>
-
 </head>
-
 
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-    <a href="index.html">About Me</a>
-    <a href="research.html">Research</a>
-    <a href="cv.html">CV</a>
-    <a href="misc.html">Misc</a>
-</nav>
+<header class="top">
+    <nav aria-label="Main navigation">
+        <a class="home" href="index.html">Munawar Khan</a>
+        <a href="index.html">About Me</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="cv.html">CV</a>
+        <a href="misc.html">Misc</a>
+    </nav>
 
+    <h1>Research</h1>
 
-<section>
+    <p class="lead">
+        Algebraic and low-dimensional topology, discrete Morse theory, configuration spaces,
+        topological data analysis, knot theory and mathematical music theory.
+    </p>
+</header>
 
-<h1>Research</h1>
+<main id="main">
 
+    <section>
+        <article id="configuration-spaces">
+            <div class="row" style="padding-bottom: 32px">
+                <h3>Borel–Moore homology of <span class="keep">2-particle</span> unordered configuration spaces of graphs via discrete Morse theory</h3>
+                <div>
+                    <p>
+                        We define a discrete Morse function on the <em>open cell complex</em>
+                        <i>C</i><sub>2</sub>(Γ), arising from the 2-particle unordered configuration space of a
+                        graph Γ. We compute the homology of the associated Morse complex. Using
+                        an isomorphism established by Knudson and Scoville between the
+                        Borel–Moore homology of <i>C</i><sub>2</sub>(Γ) and the homology of the Morse complex, we
+                        conclude that the Borel–Moore homology groups of <i>C</i><sub>2</sub>(Γ) are completely
+                        determined by the first Betti number of Γ.
+                    </p>
+                    <p class="links">
+                        <span>Supervised by <a href="https://webusers.imj-prg.fr/~christian.blanchet/" target="_blank" rel="noopener">Christian Blanchet</a></span>
+                        <a href="https://arxiv.org/abs/2608.18143" target="_blank" rel="noopener">arXiv preprint</a>
+                        <a href="misc.html#mathematics">New to Morse theory? Flood an island</a>
+                    </p>
+                </div>
+            </div>
 
-<h2>Research Interests</h2>
+            <div class="graph">
+                <p style="font-size: 1.25rem">
+                    Here are two particles on a graph, played by cats. They never share a spot, and
+                    we don’t mind which cat is which. Every way they can sit is one point of the
+                    configuration space. Choose a vertex to call a cat over.
+                </p>
 
-<ul>
-<li>Algebraic Topology</li>
-<li>Discrete Morse Theory</li>
-<li>Configuration Spaces</li>
-<li>Low-Dimensional Topology</li>
-<li>Knot Theory</li>
-<li>Mathematical Music Theory</li>
-</ul>
+                <div class="stage">
+                    <svg class="edges" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+                    <line x1="90" y1="110" x2="430" y2="60"/>
+                    <line x1="430" y1="60" x2="800" y2="80"/>
+                    <line x1="800" y1="80" x2="1110" y2="210"/>
+                    <line x1="1110" y1="210" x2="880" y2="430"/>
+                    <line x1="880" y1="430" x2="510" y2="470"/>
+                    <line x1="510" y1="470" x2="140" y2="390"/>
+                    <line x1="140" y1="390" x2="90" y2="110"/>
+                    <line x1="90" y1="110" x2="560" y2="240"/>
+                    <line x1="430" y1="60" x2="560" y2="240"/>
+                    <line x1="510" y1="470" x2="560" y2="240"/>
+                    <line x1="880" y1="430" x2="560" y2="240"/>
+                    <line x1="800" y1="80" x2="560" y2="240"/>
+                    <line x1="140" y1="390" x2="560" y2="240" class="added" style="display: none"/>
+                    <line x1="800" y1="80" x2="880" y2="430" class="added" style="display: none"/>
+                    </svg>
+                <button type="button" aria-label="Call a cat to vertex 1" style="left: 7.5%; top: 21.15%"></button>
+                <button type="button" aria-label="Call a cat to vertex 2" style="left: 35.83%; top: 11.54%"></button>
+                <button type="button" aria-label="Call a cat to vertex 3" style="left: 66.67%; top: 15.38%"></button>
+                <button type="button" aria-label="Call a cat to vertex 4" style="left: 92.5%; top: 40.38%"></button>
+                <button type="button" aria-label="Call a cat to vertex 5" style="left: 73.33%; top: 82.69%"></button>
+                <button type="button" aria-label="Call a cat to vertex 6" style="left: 42.5%; top: 90.38%"></button>
+                <button type="button" aria-label="Call a cat to vertex 7" style="left: 11.67%; top: 75%"></button>
+                <button type="button" aria-label="Call a cat to vertex 8" style="left: 46.67%; top: 46.15%"></button>
+                    <svg class="cats" viewBox="0 0 1200 520" role="img" aria-label="Two cats on different vertices of a graph, one ginger and white, one black and white">
+                    <g class="cat" transform="translate(90 102) scale(1.35 1.35)">
+                        <path d="M-23 -20 C-40 -20 -45 -38 -33 -49" fill="none" stroke="#e88a2e" stroke-width="7" stroke-linecap="round"/>
+                        <path class="back" d="M-14 -13 L-14 -3 M12 -13 L12 -3" fill="none" stroke="#dfe5df" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M-28 -18 C-29 -33 -12 -34 4 -33 C18 -33 24 -28 23 -18 C22 -9 14 -9 -2 -9 C-18 -9 -27 -9 -28 -18 Z" fill="#fff"/>
+                        <path class="front" d="M-22 -13 L-22 -3 M19 -13 L19 -3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M-25 -28 C-18 -35 -4 -34 5 -33 C6 -22 -10 -17 -26 -22 Z" fill="#e88a2e"/>
+                        <circle cx="25" cy="-39" r="13.5" fill="#fff"/>
+                        <path d="M13 -45 L14 -61 L25 -52 Z M25 -52 L35 -61 L37 -45 Z" fill="#e88a2e"/>
+                        <path d="M11.7 -41 A13.5 13.5 0 0 1 38.3 -41 C33 -38 29 -42 26 -47 C22 -40 16 -38 11.7 -41 Z" fill="#e88a2e"/>
+                        <circle cx="22" cy="-37.5" r="1.9" fill="#1c1c1c"/><circle cx="32" cy="-37.5" r="1.9" fill="#1c1c1c"/>
+                        <path d="M25.4 -33.6 L29 -33.6 L27.2 -31.4 Z" fill="#d9667a"/>
+                    </g>
+                    <g class="cat" transform="translate(880 422) scale(-1.35 1.35)">
+                        <path d="M-23 -20 C-40 -20 -45 -38 -33 -49" fill="none" stroke="#1f1f22" stroke-width="7" stroke-linecap="round"/>
+                        <path class="back" d="M-14 -13 L-14 -3 M12 -13 L12 -3" fill="none" stroke="#dfe5df" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M-28 -18 C-29 -33 -12 -34 4 -33 C18 -33 24 -28 23 -18 C22 -9 14 -9 -2 -9 C-18 -9 -27 -9 -28 -18 Z" fill="#fff"/>
+                        <path class="front" d="M-22 -13 L-22 -3 M19 -13 L19 -3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M-25 -28 C-18 -35 -4 -34 5 -33 C6 -22 -10 -17 -26 -22 Z" fill="#1f1f22"/>
+                        <circle cx="25" cy="-39" r="13.5" fill="#fff"/>
+                        <path d="M13 -45 L14 -61 L25 -52 Z M25 -52 L35 -61 L37 -45 Z" fill="#1f1f22"/>
+                        <path d="M11.7 -41 A13.5 13.5 0 0 1 38.3 -41 C33 -38 29 -42 26 -47 C22 -40 16 -38 11.7 -41 Z" fill="#1f1f22"/>
+                        <circle cx="22" cy="-37.5" r="1.9" fill="#1c1c1c"/><circle cx="32" cy="-37.5" r="1.9" fill="#1c1c1c"/>
+                        <path d="M25.4 -33.6 L29 -33.6 L27.2 -31.4 Z" fill="#d9667a"/>
+                    </g>
+                    </svg>
+                </div>
 
+                <div class="controls">
+                    <p>
+                        <span class="count" aria-live="polite">This graph has 8 vertices and 12 edges, so its first Betti number is 5.</span>
+                        The preprint shows that this number alone determines the Borel–Moore homology of <i>C</i><sub>2</sub>(Γ).
+                    </p>
+                    <button type="button" class="more">Add an edge</button>
+                </div>
+            </div>
+        </article>
 
+        <article class="row green" id="link-invariants">
+            <h3>Link invariants from Drinfeld doubles of finite groups</h3>
+            <div>
+                <p>
+                    In this thesis, we begin by introducing the necessary concepts from category
+                    theory, including <i>k</i>-linear additive categories, abelian categories,
+                    monoidal categories, braided tensor categories, and ribbon categories. We also
+                    present the graphical calculus of ribbon diagrams used to represent
+                    distinguished morphisms in ribbon categories.
+                </p>
+                <p>
+                    We then study the Drinfeld doubles of finite cyclic groups and derive a general
+                    formula for the corresponding unnormalized <span class="keep"><i>S</i>-matrix</span> associated with the
+                    Hopf link. We extend this formula to arbitrary finite abelian groups and compute
+                    the invariant of a more complicated two-component link. More generally, we obtain
+                    a formula for links with an arbitrary number of components coloured by
+                    representations associated with a finite abelian group.
+                </p>
+                <p>
+                    We subsequently turn to the Drinfeld double of an arbitrary finite group. Using
+                    the classification of its representations, we determine their duals and derive
+                    formulas for the action of the universal <span class="keep"><i>R</i>-matrix</span> on different choices of
+                    representations. These results yield a general expression for the unnormalized
+                    <span class="keep"><i>S</i>-matrix</span> of the Hopf link. As a concrete non-abelian example, we apply this
+                    expression to compute the <span class="keep"><i>S</i>-matrix</span> for <i>S</i><sub>3</sub>.
+                </p>
+                <p class="links">
+                    <span>Supervised by <a href="https://www.ictp.it/member/pavel-putrov#biography" target="_blank" rel="noopener">Pavel Putrov</a></span>
+                    <a href="Diploma%20project%20for%20my%20personal%20site.pdf" target="_blank">Project report (PDF)</a>
+                    <a href="misc.html">What is a link? Take one apart</a>
+                </p>
+            </div>
+        </article>
 
-<h2>Research & Projects</h2>
+        <article class="row red" id="rubato">
+            <h3>Construction and implementation of denotators in Rubato Composer</h3>
+            <div>
+                <p>
+                    This article discusses the construction and implementation of musical denotators
+                    in Rubato Composer using concepts from Mathematical Music Theory and category
+                    theory. The notions of forms, denotators, and diaffine transformations are
+                    introduced, followed by the implementation of the Hunzai folk melody
+                    <em class="keep">Baig-e-Dani</em> in Rubato Composer. The work demonstrates how categorical
+                    structures provide a rigorous framework for representing and transforming
+                    musical objects.
+                </p>
+                <p class="links">
+                    <span>Supervised by <a href="https://www.marianamontiel.com/" target="_blank" rel="noopener">Mariana Montiel</a></span>
+                    <a href="Construction_and_Implementation_of_Denotators_in_Rubato_Composer.pdf" target="_blank">Project report (PDF)</a>
+                    <a href="index.html">Play the melody</a>
+                    <a href="https://youtu.be/JSQFRqe3r0o" target="_blank" rel="noopener">Hear it in Rubato Composer</a>
+                </p>
+            </div>
+        </article>
+    </section>
 
+    <section id="conferences">
+        <h2>Conferences and seminars</h2>
 
-<h3>Borel–Moore Homology of 2-Particle Unordered Configuration Spaces 
-of Graphs via Discrete Morse Theory</h3>
+        <ul class="timeline">
+            <li><p><strong>Two-Day Workshop on Current Topics in Machine Learning and Data Analysis</strong><span>LUMS, Pakistan</span><span>November 18–19, 2024</span></p></li>
+            <li><p><strong>School and Workshop on Dynamical Systems</strong><span>ICTP, Italy</span><span>July to August 2024</span></p></li>
+            <li><p><strong>CIMPA School on Algebra and Algebraic Geometry</strong><span>LUMS, Pakistan</span><span>February to March 2024</span></p></li>
+            <li><p><strong>On the Cross Roads of Geometry, Algebra, and Physics</strong><span>Sukkur IBA University, Pakistan</span><span>September 2022</span></p></li>
+        </ul>
+    </section>
+</main>
 
-<p>
-We define a discrete Morse function on the <em>open cell complex</em>
-\(C_2(\Gamma)\), arising from the 2-particle unordered configuration space
-of a graph \(\Gamma\). We compute the homology of the associated Morse complex.
-Using an isomorphism established by Knudson and Scoville between the 
-Borel-Moore homology of \(C_2(\Gamma)\) and the homology of the Morse complex, 
-we conclude that the Borel-Moore homology groups of \(C_2(\Gamma)\) are 
-completely determined by the first Betti number of \(\Gamma\).
-</p>
-
-<p>
-Supervised by 
-<a href="https://webusers.imj-prg.fr/~christian.blanchet/" target="_blank">
-Christian Blanchet
-</a>.
-</p>
-
-<p>
-<a href="https://arxiv.org/abs/2608.18143" target="_blank">arXiv preprint</a>
-</p>
-
-
-    
-
-<h3>Link Invariants from Drinfeld Doubles of Finite Groups</h3>
-
-<p>
-In this thesis, we begin by introducing the necessary concepts from category theory, including \(k\)-linear additive categories, abelian categories, monoidal categories, braided tensor categories, and ribbon categories. We also present the graphical calculus of ribbon diagrams used to represent distinguished morphisms in ribbon categories.
-
-We then study the Drinfeld doubles of finite cyclic groups and derive a general formula for the corresponding unnormalized \(S\)-matrix associated with the Hopf link. We extend this formula to arbitrary finite abelian groups and compute the invariant of a more complicated two-component link. More generally, we obtain a formula for links with an arbitrary number of components coloured by representations associated with a finite abelian group.
-
-We subsequently turn to the Drinfeld double of an arbitrary finite group. Using the classification of its representations, we determine their duals and derive formulas for the action of the universal \(R\)-matrix on different choices of representations. These results yield a general expression for the unnormalized \(S\)-matrix of the Hopf link. As a concrete non-abelian example, we apply this expression to compute the \(S\)-matrix for \(S_3\).
-</p>
-
-<p>
-Supervised by 
-<a href="https://www.ictp.it/member/pavel-putrov#biography" target="_blank">
-Pavel Putrov
-</a>.
-</p>
-
-<p>
-<a href="Diploma project for my personal site.pdf" target="_blank">
-Project Report (PDF)
-</a>
-</p>
-
-
-
-<h3>Construction and Implementation of Denotators in Rubato Composer</h3>
-
-<p>
-This article discusses the construction and implementation of musical denotators
-in Rubato Composer using concepts from Mathematical Music Theory and category theory.
-The notions of forms, denotators, and diaffine transformations are introduced, 
-followed by the implementation of the Hunzai folk melody <em>Baig-e-Dani</em> in Rubato 
-Composer. The work demonstrates how categorical structures provide a rigorous framework 
-for representing and transforming musical objects.
-</p>
-
-<p>
-Supervised by 
-<a href="https://www.marianamontiel.com/" target="_blank">
-Mariana Montiel
-</a>.
-</p>
-
-<p>
-<a href="Construction_and_Implementation_of_Denotators_in_Rubato_Composer.pdf" target="_blank">
-Project Report (PDF)
-</a>
-</p>
-
-
-
-<h2>Conferences and Seminars</h2>
-
-
-<h3>Two-Day Workshop on Current Topics in Machine Learning and Data Analysis</h3>
-
-<p>
-Lahore University of Management Sciences (LUMS), Pakistan<br>
-November 18–19, 2024
-</p>
-
-
-<h3>School and Workshop on Dynamical Systems</h3>
-
-<p>
-International Centre for Theoretical Physics (ICTP), Italy<br>
-July 2024 – August 2024
-</p>
-
-
-<h3>CIMPA School on Algebra and Algebraic Geometry</h3>
-
-<p>
-Lahore University of Management Sciences (LUMS), Pakistan<br>
-February 2024 – March 2024
-</p>
-
-
-<h3>On the Cross Roads of Geometry, Algebra, and Physics</h3>
-
-<p>
-Sukkur IBA University, Pakistan<br>
-September 2022
-</p>
-
-
-</section>
-
+<footer class="bottom" id="contact">
+    <p class="mail">munawarhamiya8 [at] gmail [dot] com</p>
+    <p>Trieste, Italy</p>
+</footer>
 
 </body>
 
