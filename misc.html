@@ -15,10 +15,11 @@
     <meta property="og:url" content="https://munawar-hamiya.github.io/misc.html">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
     <link rel="icon" type="image/png" href="favicon.png">
     <script defer src="rings.js"></script>
-    <script defer src="morse.js?v=3"></script>
+    <script defer src="morse.js?v=10"></script>
+    <script defer src="discrete.js"></script>
 
     <!-- Google structured information -->
     <script type="application/ld+json">
@@ -172,6 +173,41 @@
                     <a href="research.html#configuration-spaces">My preprint</a> uses the discrete version of this idea.
                 </p>
             </div>
+        </div>
+    </section>
+
+    <section id="discrete-morse-theory">
+        <h2>Discrete Morse theory</h2>
+
+        <div class="discrete">
+            <div class="field">
+                <svg viewBox="0 0 560 600" role="img" aria-label="A ring made of nine triangles, with arrows that pair its cells. The cells without an arrow are red."></svg>
+            </div>
+
+            <div class="side">
+                <p class="intro">
+                    An arrow pairs a cell with a cell one dimension higher that has it as a face. Use each cell at
+                    most once, and let no path of arrows close up. This is a <strong>discrete gradient field</strong>,
+                    and the cells left over are <strong style="color: var(--red)">critical</strong>.
+                </p>
+
+                <h3>Critical cells</h3>
+                <ul class="counts"><li></li><li></li><li></li></ul>
+                <p class="verdict" aria-live="polite"></p>
+
+                <div class="controls">
+                    <button type="button" class="solid build">Build it up</button>
+                    <button type="button" class="clear">Clear the arrows</button>
+                    <button type="button" class="fill">Draw them for me</button>
+                </div>
+                <p class="hint">Click beside a cell to draw an arrow. Click an arrow to remove it.</p>
+            </div>
+
+            <p class="theorem">
+                <strong>Theorem (Forman).</strong> A finite regular cell complex with a discrete gradient field is homotopy
+                equivalent to a CW complex with exactly one <i>p</i>-cell for each critical cell of dimension <i>p</i>.
+                <a href="key-terms-configuration-spaces.html#discrete-morse-function">Definitions</a>
+            </p>
         </div>
     </section>
 

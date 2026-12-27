@@ -291,6 +291,32 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
 .critical .passed { color: var(--ink); }
 
 
+/* Discrete gradient field */
+
+.discrete { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px 56px; align-items: center; }
+.field { background: #eef1ea; }
+.field svg { width: 100%; max-height: 620px; margin: auto; touch-action: manipulation; }
+.field polygon { fill: #eadfb9; }
+.field line { stroke: #8fa3a8; stroke-width: 3; stroke-linecap: round; }
+.field circle { fill: var(--ink); }
+.field polygon.left { fill: #d58f84; }
+.field line.left { stroke: var(--red); stroke-width: 9; }
+.field circle.left { fill: var(--red); stroke: #eef1ea; stroke-width: 3; }
+.field .away { opacity: 0.1; }
+.field .arrow path { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; }
+.field .arrow .tip { fill: var(--ink); stroke: none; }
+.field .maybe, .field .remove { opacity: 0.4; }
+.field .looping > :not(.closed) { opacity: 0.22; }
+.discrete .intro { font-size: 1.25rem; }
+.discrete h3 { margin-top: 28px; font-size: 1.125rem; }
+.counts { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0 0 8px; padding: 0; list-style: none; }
+.counts b { font-size: 2.75rem; font-stretch: 75%; line-height: 1.15; color: var(--red); }
+.discrete .verdict { min-height: 4.7em; }
+.discrete .controls { gap: 10px; margin-top: 0; }
+.discrete .hint { margin-top: 14px; font-size: 1rem; }
+.discrete .theorem { grid-column: 1 / -1; max-width: 46em; padding-top: 24px; border-top: 1px solid #c4cec6; }
+
+
 /* Footer */
 
 .bottom {
@@ -322,6 +348,8 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
     .views .part canvas, .views .type canvas { height: 190px; }
     .views strong { font-size: 1.25rem; }
     .gauge input { left: 82px; }
+    .discrete { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .discrete .controls button { padding: 0 15px; }
     .critical button { width: 62px; }
     .critical button::after { left: 56px; width: 12px; }
 }
