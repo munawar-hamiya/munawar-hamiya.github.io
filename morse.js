@@ -238,7 +238,7 @@
             set(Math.min(slider.max / 1000, a + dt * 0.19));
             if (a >= slider.max / 1000) { slider.value = slider.max; run(false); }
         }
-        if (morph < 2) morph = Math.min(2, morph + dt * 0.8);
+        if (morph < 2) morph = Math.min(2, morph + dt * (stage === 2 ? 0.4 : 0.8));
         draw();
         if (playing || morph < 2) wake();
     }
