@@ -257,14 +257,27 @@ main > section + section { padding-top: 24px; }
 
 /* Morse function */
 
-.morse { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 32px 56px; }
-.morse > div { flex: 1 1 360px; min-width: 0; }
-.morse > canvas { flex: 1.6 1 480px; min-width: 0; width: 100%; height: auto; aspect-ratio: 4 / 3; }
-.morse label { display: block; margin-top: 1.6rem; font-weight: 700; }
-.morse input { width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
-.morse output { display: block; margin-bottom: 0.75rem; font-size: clamp(1.3rem, 5.4vw, 1.75rem); font-weight: 700; line-height: 1.2; }
-.morse .key { white-space: nowrap; }
-.morse .key svg { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.3em; }
+.morse > .row { gap: 0 56px; }
+.morse > .row p { font-size: 1.25rem; }
+.morse > .row.deep { margin-top: 48px; padding-bottom: 0; }
+.morse > .row.deep p { font-size: 1.125rem; }
+.views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 28px; }
+.views figure { margin: 0; }
+.views canvas { width: 100%; aspect-ratio: 1; background: #eef1ea; }
+.complex canvas, .type canvas { cursor: grab; touch-action: pan-y; }
+.views figcaption { display: flex; flex-direction: column; margin-top: 12px; line-height: 1.4; }
+.views .shape, .views .name { font-size: 1.5rem; font-weight: 700; font-stretch: 85%; line-height: 1.2; }
+.views .count, .views .count-label { font-size: 1rem; }
+.views .count-label { margin-top: 4px; }
+.morse label { font-weight: 700; }
+.morse input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.critical { position: relative; height: 84px; margin: 0 8px; padding: 0; list-style: none; }
+.critical li { position: absolute; transform: translateX(-50%); }
+.critical button { display: flex; flex-direction: column; align-items: center; min-height: 0; width: 72px; padding: 4px 0; border: 0; font-size: 1rem; line-height: 1.2; }
+.critical svg { width: 48px; height: 48px; border: 2px solid transparent; }
+.critical path { fill: none; stroke-width: 2.4; stroke-linecap: round; }
+.critical circle { fill: var(--ink); }
+.critical .passed svg { border-color: var(--ink); background: var(--bamboo); }
 
 
 /* Footer */
@@ -289,12 +302,15 @@ main > section + section { padding-top: 24px; }
     .graph .stage { aspect-ratio: 1; margin-top: 44px; }
     .rings button { padding: 0 15px; }
 
-    /* Heading, then map, then the slider beneath it */
-    .morse { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
-    .morse > div { display: contents; }
-    .morse h2 { margin-bottom: 1.2rem; }
-    .morse > canvas { flex: none; order: 1; margin-top: 0.6rem; }
-    .morse label, .morse label ~ * { order: 2; }
+    .morse > .row { gap: 16px; }
+    .views { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .views .complex { grid-column: 1 / -1; order: -1; }
+    .views .complex canvas { aspect-ratio: 1.35; }
+    .views .shape, .views .name { font-size: 1.25rem; }
+    .morse .controls button { padding: 0 15px; }
+    .critical { margin: 0 22px; }
+    .critical button { width: 60px; }
+    .morse input { width: calc(100% - 28px); margin: 0 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

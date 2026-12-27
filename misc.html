@@ -6,19 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Misc | Munawar Khan</title>
-    <meta name="description" content="Mathematics, music and cats: Borromean rings, a Morse function you can flood, the bansuri and the rubab.">
+    <meta name="description" content="Mathematics, music and cats: Borromean rings, a Morse function on a torus, the bansuri and the rubab.">
     <link rel="canonical" href="https://munawar-hamiya.github.io/misc.html">
 
     <meta property="og:title" content="Misc | Munawar Khan">
-    <meta property="og:description" content="Mathematics, music and cats: Borromean rings, a Morse function you can flood, the bansuri and the rubab.">
+    <meta property="og:description" content="Mathematics, music and cats: Borromean rings, a Morse function on a torus, the bansuri and the rubab.">
     <meta property="og:image" content="https://munawar-hamiya.github.io/share.jpg">
     <meta property="og:url" content="https://munawar-hamiya.github.io/misc.html">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
     <link rel="icon" type="image/png" href="favicon.png">
     <script defer src="rings.js"></script>
-    <script defer src="morse.js"></script>
+    <script defer src="morse.js?v=2"></script>
 
     <!-- Google structured information -->
     <script type="application/ld+json">
@@ -119,28 +119,68 @@
 
 <main id="main">
 
-    <section id="mathematics">
+    <section id="morse-theory">
+        <h2>Morse theory</h2>
+
         <div class="morse">
-            <div>
-                <h2>Mathematics</h2>
+            <div class="row">
                 <p>
-                    Morse theory learns the shape of a space from the few places where a height
-                    function changes character. This island is invented, but you can flood it and
-                    watch its topology change.
+                    Take an arm with two joints. Its position is given by two angles, so all its
+                    positions together form a torus. The height of its tip is a Morse function on
+                    that torus.
                 </p>
-                <label for="level">Raise the water</label>
-                <input id="level" type="range" min="1" max="100" value="44">
-                <output for="level">2 bodies of water, 2 islands</output>
                 <p>
-                    The Betti number <i>b</i><sub>0</sub> counts the bodies of water, sea included, and
-                    <i>b</i><sub>1</sub> the islands. They only change when the water passes a
-                    <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#143a4a"/></svg>pit</span>, a
-                    <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="#143a4a" stroke-width="4"/></svg>pass</span> or a
-                    <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L15.5 15 L0.5 15 Z" fill="#143a4a"/></svg>summit</span>.
+                    Now draw a line and allow only the positions whose tip is on or below it. Raise
+                    the line, and watch the space of allowed positions grow and change its homotopy
+                    type.
                 </p>
-                <p><a href="research.html#configuration-spaces">See where I use the discrete version</a></p>
             </div>
-            <canvas width="1152" height="864" role="img" aria-label="Contour map of an invented island, flooded up to the chosen water level"></canvas>
+
+            <div class="views">
+                <figure class="arm">
+                    <canvas role="img" aria-label="An arm with two joints, moving with its tip on or below a dotted line"></canvas>
+                    <figcaption><strong>The arm</strong><output for="height"></output></figcaption>
+                </figure>
+                <figure class="complex">
+                    <canvas role="img" aria-label="A torus cut into cells, with the cells of the level subcomplex filled in"></canvas>
+                    <figcaption><strong>Level subcomplex</strong><span class="shape"></span><span class="count-label">Euler characteristic:</span><span class="count"></span></figcaption>
+                </figure>
+                <figure class="type">
+                    <canvas role="img" aria-label="The level subcomplex shrinking to a simpler shape of the same homotopy type"></canvas>
+                    <figcaption><strong>Homotopy type</strong><span class="name" aria-live="polite"></span></figcaption>
+                </figure>
+            </div>
+
+            <label for="height">Height of the line</label>
+            <input id="height" type="range" min="-160" max="170" value="10">
+            <ol class="critical">
+                <li style="left: 0.00%"><button type="button" aria-label="Both parts hanging down, critical point of index 0. Go just past it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 3.2 L12.0 14.2" stroke="#2b7043"/><path d="M12.0 14.2 L12.0 20.8" stroke="#9a2318"/><circle cx="12.0" cy="3.2" r="2"/></svg><span>index 0</span></button></li>
+                <li style="left: 36.36%"><button type="button" aria-label="Lower part up, critical point of index 1. Go just past it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 6.5 L10.4 17.5" stroke="#2b7043"/><path d="M10.4 17.5 L13.6 11.7" stroke="#9a2318"/><circle cx="10.4" cy="6.5" r="2"/></svg><span>index 1</span></button></li>
+                <li style="left: 60.61%"><button type="button" aria-label="Upper part up, critical point of index 1. Go just past it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17.0 L14.4 7.0" stroke="#2b7043"/><path d="M14.4 7.0 L14.4 13.6" stroke="#9a2318"/><circle cx="9.6" cy="17.0" r="2"/></svg><span>index 1</span></button></li>
+                <li style="left: 96.97%"><button type="button" aria-label="Both parts up, critical point of index 2. Go just past it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 20.8 L12.0 9.8" stroke="#2b7043"/><path d="M12.0 9.8 L12.0 3.2" stroke="#9a2318"/><circle cx="12.0" cy="20.8" r="2"/></svg><span>index 2</span></button></li>
+            </ol>
+
+            <div class="controls">
+                <button type="button" class="solid play">Raise the line</button>
+                <button type="button" class="again">Shrink it again</button>
+                <button type="button" class="sway">Stop the arm</button>
+            </div>
+
+            <div class="row deep">
+                <p>
+                    The homotopy type changes only when the line passes one of four critical points,
+                    the positions where the arm can balance. The index counts the independent ways
+                    the tip can fall from there. Passing a critical point of index <i>k</i> attaches
+                    one cell of dimension <i>k</i>: a point, two arcs, and finally a disc.
+                </p>
+                <p>
+                    The dot on the torus is the arm’s position. The
+                    <strong style="color: var(--red)">red loop</strong> is a full turn of the lower
+                    joint and the <strong style="color: var(--green)">green loop</strong> a full turn
+                    of the upper one. The space of positions is a configuration space, like the one in
+                    <a href="research.html#configuration-spaces">my preprint</a>.
+                </p>
+            </div>
         </div>
     </section>
 
