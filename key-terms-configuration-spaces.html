@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Key terms: configuration spaces of graphs | Munawar Khan</title>
+    <meta name="description" content="Informal descriptions of the ideas in my preprint: configuration spaces, open cell complexes, Borel–Moore homology and discrete Morse theory.">
+    <link rel="canonical" href="https://munawar-hamiya.github.io/key-terms-configuration-spaces.html">
+
+    <meta property="og:title" content="Key terms: configuration spaces of graphs | Munawar Khan">
+    <meta property="og:description" content="Informal descriptions of the ideas in my preprint: configuration spaces, open cell complexes, Borel–Moore homology and discrete Morse theory.">
+    <meta property="og:image" content="https://munawar-hamiya.github.io/share.jpg">
+    <meta property="og:url" content="https://munawar-hamiya.github.io/key-terms-configuration-spaces.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+    <nav aria-label="Main navigation">
+        <a class="home" href="index.html">Munawar Khan</a>
+        <a href="index.html">About Me</a>
+        <a href="research.html" aria-current="true">Research</a>
+        <a href="cv.html">CV</a>
+        <a href="misc.html">Misc</a>
+    </nav>
+
+    <h1>Key terms</h1>
+
+    <p class="lead">
+        The ideas behind my preprint on two particles on a graph, described informally.
+        The precise definitions are in
+        <a href="https://arxiv.org/abs/2608.18143" target="_blank" rel="noopener">the preprint</a>.
+    </p>
+</header>
+
+<main id="main">
+    <section>
+        <dl class="terms">
+            <div>
+                <dt>Graph</dt>
+                <dd>Dots, called vertices, joined by lines, called edges. The graph Γ in this paper is in one piece, with no loops at a single vertex and no doubled edges.</dd>
+            </div>
+            <div>
+                <dt>Configuration space</dt>
+                <dd>The space of all possible arrangements. Here, one point of the space records where two particles sit on the graph. They are never in the same place, and “unordered” means that swapping them changes nothing. Walking through this space is the same as moving the particles without a collision.</dd>
+            </div>
+            <div>
+                <dt>Cell complex</dt>
+                <dd>A space built from simple pieces, or cells: points, segments, patches and so on, glued along their boundaries. It is regular when no cell is folded or pinched as it is glued. For two particles, a point means both sit at vertices, a segment means one moves along an edge while the other waits, and a patch means both move.</dd>
+            </div>
+            <div>
+                <dt>Open cell complex <i>C</i><sub>2</sub>(Γ)</dt>
+                <dd>A cell complex with some of its cells taken out, so part of its boundary is missing. Here the missing part is the diagonal, where the two particles would be in the same place.</dd>
+            </div>
+            <div>
+                <dt>Homology</dt>
+                <dd>A way of using algebra to count holes. In dimension 0 it counts separate pieces, in dimension 1 loops that cannot be filled in, and in dimension 2 hollow spaces like the inside of a balloon.</dd>
+            </div>
+            <div>
+                <dt>Borel–Moore homology</dt>
+                <dd>Homology adapted to spaces that run off to infinity or have missing boundary. It also counts shapes that never close up but escape through the missing part. Ordinary homology finds no loop in an infinite straight line, while Borel–Moore homology counts the whole line.</dd>
+            </div>
+            <div>
+                <dt>First Betti number</dt>
+                <dd>The number of independent loops. For a graph in one piece it is edges minus vertices plus one. A tree has 0, a triangle has 1, and each extra edge between existing vertices adds one more.</dd>
+            </div>
+            <div>
+                <dt>Discrete Morse function</dt>
+                <dd>A number on every cell, going up as the dimension goes up, with at most one exception on each side of a cell. Each exception pairs a cell with a neighbour one dimension higher, and such a pair can be cancelled without changing the homology.</dd>
+            </div>
+            <div>
+                <dt>Critical cells</dt>
+                <dd>The cells left over once all the pairs are cancelled. They play the role that pits, passes and summits play in a landscape: the few places where the shape really changes.</dd>
+            </div>
+            <div>
+                <dt>Morse complex</dt>
+                <dd>A much smaller complex made only of the critical cells, joined by the paths that lead from one to another. For an open complex, its homology is exactly the Borel–Moore homology of the original space, so a large computation becomes a small one.</dd>
+            </div>
+        </dl>
+
+        <p><a href="research.html#configuration-spaces">Back to the abstract</a></p>
+    </section>
+</main>
+
+<footer class="bottom" id="contact">
+    <p class="mail">munawarhamiya8 [at] gmail [dot] com</p>
+    <p>Lahore, Pakistan</p>
+</footer>
+
+</body>
+
+</html>

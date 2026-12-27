@@ -192,6 +192,20 @@ main > section + section { padding-top: 24px; }
 .inline-links a { padding: 8px 0; }
 
 
+/* Key terms pages */
+
+.terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 40px 56px;
+    margin: 0 0 56px;
+    padding-top: 40px;
+    border-top: 11px solid var(--bar, var(--ink));
+}
+.terms dt { margin-bottom: 0.35rem; font-size: 1.4rem; font-weight: 700; line-height: 1.25; }
+.terms dd { margin: 0; max-width: 38em; text-wrap: pretty; }
+
+
 /* Two cats on a graph */
 
 .graph { background: var(--green); color: #fff; padding: clamp(20px, 3vw, 40px); margin-bottom: 56px; }
