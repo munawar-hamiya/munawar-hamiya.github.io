@@ -6,17 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Key terms: link invariants | Munawar Khan</title>
-    <meta name="description" content="Informal descriptions of the ideas in my diploma project: links, Drinfeld doubles, the universal R-matrix, ribbon categories and the S-matrix.">
+    <meta name="description" content="Definitions and intuition for the ideas in my diploma project: links, Drinfeld doubles, the universal R-matrix, ribbon categories and the S-matrix.">
     <link rel="canonical" href="https://munawar-hamiya.github.io/key-terms-link-invariants.html">
 
     <meta property="og:title" content="Key terms: link invariants | Munawar Khan">
-    <meta property="og:description" content="Informal descriptions of the ideas in my diploma project: links, Drinfeld doubles, the universal R-matrix, ribbon categories and the S-matrix.">
+    <meta property="og:description" content="Definitions and intuition for the ideas in my diploma project: links, Drinfeld doubles, the universal R-matrix, ribbon categories and the S-matrix.">
     <meta property="og:image" content="https://munawar-hamiya.github.io/share.jpg">
     <meta property="og:url" content="https://munawar-hamiya.github.io/key-terms-link-invariants.html">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
     <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- MathJax typesets the formulas: write \( ... \) in a line and \[ ... \] on its own line -->
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 
 <body>
@@ -35,56 +38,209 @@
     <h1>Key terms</h1>
 
     <p class="lead">
-        The ideas behind my project on link invariants from Drinfeld doubles, described
-        informally. The precise definitions are in
-        <a href="Diploma%20project%20for%20my%20personal%20site.pdf" target="_blank">the report</a>.
+        The definitions behind
+        <a href="Diploma%20project%20for%20my%20personal%20site.pdf" target="_blank">my project</a>
+        on link invariants from Drinfeld doubles, each with the idea beside it.
     </p>
 </header>
 
 <main id="main">
     <section>
-        <dl class="terms green">
-            <div>
-                <dt>Link</dt>
-                <dd>One or more closed loops of string in space, possibly tangled together. Each loop is a component, and a link with a single component is a knot.</dd>
-            </div>
-            <div>
-                <dt>Hopf link</dt>
-                <dd>Two rings, each passing once through the other, like neighbouring rings in a chain. It is the simplest link that cannot be pulled apart.</dd>
-            </div>
-            <div>
-                <dt>Link invariant</dt>
-                <dd>Something computed from a drawing of a link that stays the same however the string is moved, as long as it is not cut. If two links give different answers, they really are different. If the answers agree, they may still be different.</dd>
-            </div>
-            <div>
-                <dt>Finite group</dt>
-                <dd>A finite collection of moves that can be combined and undone, such as the symmetries of a shape. It is abelian when the order of the moves does not matter. <i>S</i><sub>3</sub>, the six ways of rearranging three objects, is the smallest group where the order does matter.</dd>
-            </div>
-            <div>
-                <dt>Representation</dt>
-                <dd>A way of turning abstract elements into matrices, so that they act on vectors and can be computed with. The irreducible ones are the building blocks of all the others.</dd>
-            </div>
-            <div>
-                <dt>Drinfeld double</dt>
-                <dd>A larger algebra made from a finite group by combining the group with the functions on it. What it gains is a consistent rule for moving one representation past another, which is just what a crossing of two strands needs.</dd>
-            </div>
-            <div>
-                <dt>Universal <span class="keep"><i>R</i>-matrix</span></dt>
-                <dd>The element of the Drinfeld double that provides this rule. It turns each crossing in a drawing into a matrix. Crossing the same way twice does not have to bring you back to the start, and this is how the algebra notices that two strands are linked.</dd>
-            </div>
-            <div>
-                <dt>Ribbon category</dt>
-                <dd>A setting where strands can be braided, bent and twisted like ribbons, and where every such picture stands for a calculation. Redrawing the ribbons without cutting them does not change the result, so a closed picture gives an invariant.</dd>
-            </div>
-            <div>
-                <dt>Coloured link</dt>
-                <dd>A link with a representation attached to each component. The same link gives different numbers for different colours, so one drawing produces a whole family of invariants.</dd>
-            </div>
-            <div>
-                <dt><span class="keep"><i>S</i>-matrix</span></dt>
-                <dd>A table of numbers with one row and one column for each irreducible representation. Each entry is the invariant of the Hopf link with its two components coloured by that row and that column. “Unnormalized” means the numbers are kept as they come, without dividing by an overall factor.</dd>
-            </div>
-        </dl>
+        <div class="terms green">
+            <article class="term" id="link">
+                <h2>Link</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A smooth embedding
+                        \[ L\colon \bigsqcup_{i=1}^{n}S^1\hookrightarrow S^3, \]
+                        considered up to ambient isotopy. The image of each circle is a component. The link is framed when it carries a nowhere-zero normal vector field, and oriented when each component has a direction.
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        Closed loops of string in space, possibly tangled. A framing thickens each string into a ribbon, so that twists can be counted. A link with one component is a knot.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="hopf-link">
+                <h2>Hopf link</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        The two-component link
+                        \[ \{(z,w)\in\mathbb{C}^2 : |z|^2+|w|^2=1,\ zw=0\}\subset S^3 . \]
+                        Both components are unknots, and their linking number is <span class="keep">\(\pm1\).</span> It is the closure of the braid <span class="keep">\(\sigma_1^2\in B_2\).</span>
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        Two rings, each passing once through the other. Because it closes up a double crossing, it measures how far crossing twice is from doing nothing.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="link-invariant">
+                <h2>Link invariant</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A function \(I\) on links, here framed and oriented, such that
+                        \[ L\simeq L' \implies I(L)=I(L'), \]
+                        where \(\simeq\) is ambient isotopy.
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        If two links give different values, they really are different. If the values agree, nothing is decided.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="conjugacy-class-and-centralizer">
+                <h2>Conjugacy class and centralizer</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        Let \(G\) be a finite group and <span class="keep">\(g\in G\).</span> Its conjugacy class and its centralizer are
+                        \[ \begin{aligned} C(g)&amp;=\{xgx^{-1}: x\in G\},\\ N(g)&amp;=\{x\in G: xg=gx\}. \end{aligned} \]
+                        They satisfy <span class="keep">\(|C(g)|\,|N(g)|=|G|\).</span> If \(G\) is abelian, \(C(g)=\{g\}\) and <span class="keep">\(N(g)=G\).</span>
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        The class collects the elements that look the same as \(g\) up to a change of viewpoint, and the centralizer collects those that do not disturb <span class="keep">\(g\).</span> Together they label the representations of <span class="keep">\(D(G)\).</span>
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="drinfeld-double">
+                <h2>Drinfeld double</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        For a finite group \(G\) and a field <span class="keep">\(k\),</span> the vector space
+                        \[ D(G)=\mathrm{Map}(G,k)\otimes_k k[G] \]
+                        with basis \(\delta_u\otimes g\) and the Hopf algebra structure
+                        \[ \begin{aligned} (\delta_u\otimes g)(\delta_v\otimes h)&amp;=\delta_u(gvg^{-1})\,\delta_u\otimes gh,\\ \Delta(\delta_u\otimes g)&amp;=\sum_{xy=u}(\delta_y\otimes g)\otimes(\delta_x\otimes g),\\ \varepsilon(\delta_u\otimes g)&amp;=\delta_u(e),\\ S(\delta_u\otimes g)&amp;=\delta_{g^{-1}u^{-1}g}\otimes g^{-1}. \end{aligned} \]
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        The group algebra and the functions on the group, joined so that the group acts on the functions by conjugation. This is what makes room for a universal \(R\)-matrix.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="irreducible-representation">
+                <h2>Irreducible representation</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A representation of an algebra \(A\) is an algebra homomorphism <span class="keep">\(\rho\colon A\to\mathrm{End}(V)\).</span> It is irreducible if \(V\neq0\) and its only invariant subspaces are \(0\) and <span class="keep">\(V\).</span> Over <span class="keep">\(\mathbb{C}\),</span> the irreducible representations of \(D(G)\) correspond to pairs
+                        \[ (C_A,\pi), \]
+                        where \(C_A\) is a conjugacy class of \(G\) and \(\pi\) is an irreducible representation of the centralizer \(N_A\) of a chosen element of <span class="keep">\(C_A\).</span> If \(G\) is abelian, these are pairs \((g,\chi)\) with \(g\in G\) and \(\chi\colon G\to\mathbb{C}^{\times}\) a character.
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        A way of making abstract elements act as matrices. The irreducible ones are the building blocks. For \(S_3\) there are \(3+2+3=8\) of them, from its three conjugacy classes.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="universal-r-matrix">
+                <h2>Universal <span class="keep"><i>R</i>-matrix</span></h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        An invertible element \(R\in H\otimes H\) of a Hopf algebra \(H\) with
+                        \[ \begin{aligned} \Delta^{\mathrm{op}}(h)&amp;=R\,\Delta(h)\,R^{-1},\\ (\Delta\otimes\mathrm{id})(R)&amp;=R_{13}R_{23},\\ (\mathrm{id}\otimes\Delta)(R)&amp;=R_{13}R_{12}. \end{aligned} \]
+                    </p>
+                    <p>
+                        For the Drinfeld double,
+                        \[ R=\sum_{g\in G}(1\otimes g)\otimes(\delta_g\otimes e). \]
+                        With the flip <span class="keep">\(\tau(v\otimes w)=w\otimes v\),</span> it defines the braiding
+                        \[ \sigma_{V,W}=\tau\circ(\rho_V\otimes\rho_W)(R)\colon V\otimes W\to W\otimes V . \]
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        The rule for passing one strand over another. In general <span class="keep">\(\sigma_{W,V}\circ\sigma_{V,W}\neq\mathrm{id}\),</span> so crossing twice leaves a trace, and that is what detects linking.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="ribbon-category">
+                <h2>Ribbon category</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A braided tensor category that is rigid, meaning every object has left and right duals, with a natural isomorphism \(\delta_V\colon V\to V^{**}\) such that
+                        \[ \delta_{V\otimes W}=\delta_V\otimes\delta_W,\quad \delta_{\mathbf 1}=\mathrm{id},\quad \delta_{V^*}=(\delta_V^*)^{-1}. \]
+                        Equivalently, it has a twist \(\theta_V\colon V\to V\) with \(\theta_{V^*}=(\theta_V)^*\) and
+                        \[ \theta_{V\otimes W}=\sigma_{W,V}\circ\sigma_{V,W}\circ(\theta_V\otimes\theta_W). \]
+                        In characteristic zero, the finite-dimensional representations of \(D(G)\) form a ribbon category.
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        A setting in which ribbons can be braided, bent by duals and twisted, and every such picture is a morphism. Pictures that can be deformed into each other give the same morphism.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="coloured-link">
+                <h2>Coloured link</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A framed oriented link \(L\) with an object \(V_i\) of a ribbon category attached to each component. Assume the category is \(k\)-linear with simple unit <span class="keep">\(\mathbf 1\).</span> Reading a diagram of \(L\) as a composition of braidings, evaluations and coevaluations gives the Reshetikhin–Turaev invariant
+                        \[ F(L;V_1,\dots,V_n)\in\mathrm{End}(\mathbf 1)=k . \]
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        A closed picture has no loose ends, so its morphism is just a number. Changing the colours gives a whole family of invariants of the same link.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="unnormalized-s-matrix">
+                <h2>Unnormalized <span class="keep"><i>S</i>-matrix</span></h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        The matrix of invariants of the Hopf link, indexed by the irreducible representations of \(D(G)\) over <span class="keep">\(\mathbb{C}\):</span>
+                        \[ \tilde s_{ij}=F(\mathrm{Hopf};V_i,V_j)=\mathrm{Tr}_{V_i\otimes V_j}(\sigma_{V_j,V_i}\circ\sigma_{V_i,V_j}). \]
+                        Here \(\mathrm{Tr}\) is the ordinary trace, since \(\delta_V\) is taken to be the standard map <span class="keep">\(\delta_V(v)(f)=f(v)\).</span>
+                    </p>
+                    <p>
+                        For \(G\) abelian, \(V_1=(g_1,\chi_1)\) and \(V_2=(g_2,\chi_2)\) give
+                        \[ \tilde s_{12}=\chi_1(g_2)\,\chi_2(g_1). \]
+                        In general, writing \(\chi_1,\chi_2\) for the characters of <span class="keep">\(\pi_1,\pi_2\),</span>
+                        \[ \tilde s_{12}=\sum\chi_1(x^{-1}g'x)\,\chi_2(y^{-1}g\,y), \]
+                        where the sum runs over the commuting pairs <span class="keep">\(g\in C_{A_1}\),</span> <span class="keep">\(g'\in C_{A_2}\),</span> and \(x,y\) are the chosen elements conjugating the representatives of the two classes to \(g\) and <span class="keep">\(g'\).</span>
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        A table that records how strongly each pair of representations feels a double crossing. Unnormalized means the numbers are not divided by an overall factor, which would be \(|G|\) here. For \(S_3\) the table is <span class="keep">\(8\times8\).</span>
+                    </p>
+                </div>
+            </article>
+        </div>
 
         <p><a href="research.html#link-invariants">Back to the abstract</a></p>
     </section>

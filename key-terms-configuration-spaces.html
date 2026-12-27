@@ -6,17 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Key terms: configuration spaces of graphs | Munawar Khan</title>
-    <meta name="description" content="Informal descriptions of the ideas in my preprint: configuration spaces, open cell complexes, Borel–Moore homology and discrete Morse theory.">
+    <meta name="description" content="Definitions and intuition for the ideas in my preprint: configuration spaces, open cell complexes, Borel–Moore homology and discrete Morse theory.">
     <link rel="canonical" href="https://munawar-hamiya.github.io/key-terms-configuration-spaces.html">
 
     <meta property="og:title" content="Key terms: configuration spaces of graphs | Munawar Khan">
-    <meta property="og:description" content="Informal descriptions of the ideas in my preprint: configuration spaces, open cell complexes, Borel–Moore homology and discrete Morse theory.">
+    <meta property="og:description" content="Definitions and intuition for the ideas in my preprint: configuration spaces, open cell complexes, Borel–Moore homology and discrete Morse theory.">
     <meta property="og:image" content="https://munawar-hamiya.github.io/share.jpg">
     <meta property="og:url" content="https://munawar-hamiya.github.io/key-terms-configuration-spaces.html">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
     <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- MathJax typesets the formulas: write \( ... \) in a line and \[ ... \] on its own line -->
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 
 <body>
@@ -35,56 +38,233 @@
     <h1>Key terms</h1>
 
     <p class="lead">
-        The ideas behind my preprint on two particles on a graph, described informally.
-        The precise definitions are in
-        <a href="https://arxiv.org/abs/2608.18143" target="_blank" rel="noopener">the preprint</a>.
+        The definitions behind
+        <a href="https://arxiv.org/abs/2608.18143" target="_blank" rel="noopener">my preprint</a>
+        on two particles on a graph, each with the idea beside it.
     </p>
 </header>
 
 <main id="main">
     <section>
-        <dl class="terms">
-            <div>
-                <dt>Graph</dt>
-                <dd>Dots, called vertices, joined by lines, called edges. The graph Γ in this paper is in one piece, with no loops at a single vertex and no doubled edges.</dd>
-            </div>
-            <div>
-                <dt>Configuration space</dt>
-                <dd>The space of all possible arrangements. Here, one point of the space records where two particles sit on the graph. They are never in the same place, and “unordered” means that swapping them changes nothing. Walking through this space is the same as moving the particles without a collision.</dd>
-            </div>
-            <div>
-                <dt>Cell complex</dt>
-                <dd>A space built from simple pieces, or cells: points, segments, patches and so on, glued along their boundaries. It is regular when no cell is folded or pinched as it is glued. For two particles, a point means both sit at vertices, a segment means one moves along an edge while the other waits, and a patch means both move.</dd>
-            </div>
-            <div>
-                <dt>Open cell complex <i>C</i><sub>2</sub>(Γ)</dt>
-                <dd>A cell complex with some of its cells taken out, so part of its boundary is missing. Here the missing part is the diagonal, where the two particles would be in the same place.</dd>
-            </div>
-            <div>
-                <dt>Homology</dt>
-                <dd>A way of using algebra to count holes. In dimension 0 it counts separate pieces, in dimension 1 loops that cannot be filled in, and in dimension 2 hollow spaces like the inside of a balloon.</dd>
-            </div>
-            <div>
-                <dt>Borel–Moore homology</dt>
-                <dd>Homology adapted to spaces that run off to infinity or have missing boundary. It also counts shapes that never close up but escape through the missing part. Ordinary homology finds no loop in an infinite straight line, while Borel–Moore homology counts the whole line.</dd>
-            </div>
-            <div>
-                <dt>First Betti number</dt>
-                <dd>The number of independent loops. For a graph in one piece it is edges minus vertices plus one. A tree has 0, a triangle has 1, and each extra edge between existing vertices adds one more.</dd>
-            </div>
-            <div>
-                <dt>Discrete Morse function</dt>
-                <dd>A number on every cell, going up as the dimension goes up, with at most one exception on each side of a cell. Each exception pairs a cell with a neighbour one dimension higher, and such a pair can be cancelled without changing the homology.</dd>
-            </div>
-            <div>
-                <dt>Critical cells</dt>
-                <dd>The cells left over once all the pairs are cancelled. They play the role that pits, passes and summits play in a landscape: the few places where the shape really changes.</dd>
-            </div>
-            <div>
-                <dt>Morse complex</dt>
-                <dd>A much smaller complex made only of the critical cells, joined by the paths that lead from one to another. For an open complex, its homology is exactly the Borel–Moore homology of the original space, so a large computation becomes a small one.</dd>
-            </div>
-        </dl>
+        <div class="terms">
+            <article class="term" id="graph">
+                <h2>Graph</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A finite, connected, simple graph <span class="keep">\(\Gamma=(V,E)\):</span> a finite vertex set <span class="keep">\(V\),</span> and a set \(E\) of two-element subsets of <span class="keep">\(V\),</span> called edges. It is viewed as a 1-dimensional CW complex, with the vertices as 0-cells and the edges as 1-cells.
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        Dots joined by lines. Simple means that no edge starts and ends at the same vertex, and no two vertices are joined twice.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="unordered-configuration-space">
+                <h2>Unordered configuration space</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        The space of two distinct, unlabelled points of <span class="keep">\(\Gamma\):</span>
+                        \[ C_2(\Gamma)=\mathrm{Sym}^2(\Gamma)\setminus\Delta, \]
+                        where \(\mathrm{Sym}^2(\Gamma)=(\Gamma\times\Gamma)/\big((x,y)\sim(y,x)\big)\) and \(\Delta=\{(x,x):x\in\Gamma\}\) is the diagonal.
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        One point of this space is one way of placing two particles on the graph. Removing \(\Delta\) forbids collisions, and the quotient forgets which particle is which. A path in \(C_2(\Gamma)\) is a motion of the two particles without a collision.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="regular-cw-complex">
+                <h2>Regular CW complex</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A CW complex \(X\) in which every closed cell \(\overline{\sigma}\) has a characteristic map \(\Phi_\sigma\colon D^p\to X\) that is a homeomorphism onto its image. Write \(\sigma^{(p)}\) for a cell of dimension <span class="keep">\(p\),</span> and \(\sigma&lt;\tau\) when \(\sigma\) is a proper face of <span class="keep">\(\tau\).</span>
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        A space glued from discs of different dimensions, where no disc is folded or pinched along its boundary. The faces of each cell then carry all the information needed for computations.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="open-cell-complex">
+                <h2>Open cell complex</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        Let \(X\) be a regular CW complex and \(T\subset X\) a nonempty subcomplex. Then \(K=X\setminus T\) is an open cell complex, whose cells are the cells of \(X\) that are not in <span class="keep">\(T\).</span>
+                    </p>
+                    <p>
+                        For <span class="keep">\(C_2(\Gamma)\),</span> take \(X=\mathrm{Sym}^2(\Gamma)\) and <span class="keep">\(T=\Delta\).</span> With \(u,v\in V\) and <span class="keep">\(e,e'\in E\),</span> its cells are
+                        \[ \begin{aligned} \text{dimension }0:&amp;\quad u\times v,\ u\neq v,\\ \text{dimension }1:&amp;\quad v\times e,\\ \text{dimension }2:&amp;\quad e\times e',\ e\neq e',\ \text{ and } C_2(e), \end{aligned} \]
+                        where \(C_2(e)\) is the open triangle of two distinct points on the same edge <span class="keep">\(e\).</span>
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        A cell complex with part of its boundary missing. A 0-cell has both particles at vertices, a 1-cell has one moving along an edge while the other waits, and a 2-cell has both moving.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="homology">
+                <h2>Homology</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        Let \(C_n(X)\) be the free abelian group on the oriented \(n\)-cells of <span class="keep">\(X\),</span> with boundary map
+                        \[ \partial\tau=\sum_{\sigma^{(n-1)}&lt;\tau}[\tau:\sigma]\,\sigma . \]
+                        For a regular complex the incidence numbers \([\tau:\sigma]\) are <span class="keep">\(\pm1\).</span> Since <span class="keep">\(\partial_n\circ\partial_{n+1}=0\),</span> one defines
+                        \[ H_n(X)=\ker\partial_n\,/\,\mathrm{im}\,\partial_{n+1}. \]
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        Cycles, which have no boundary, counted up to those that bound something. \(H_0\) sees connected pieces, \(H_1\) sees loops that cannot be filled in, and \(H_2\) sees enclosed cavities.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="borel-moore-homology">
+                <h2>Borel–Moore homology</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        For a locally compact space <span class="keep">\(K\),</span> \(H_n^{BM}(K)\) is the homology of the complex of locally finite chains: infinite sums of simplices are allowed, provided each compact subset meets only finitely many of them. If \(K=X\setminus T\) with \(X\) a finite CW complex, then
+                        \[ H_n^{BM}(K)\cong H_n(X,T). \]
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        Cycles may run off through the missing boundary instead of closing up. The real line has <span class="keep">\(H_1(\mathbb{R})=0\),</span> but <span class="keep">\(H_1^{BM}(\mathbb{R})\cong\mathbb{Z}\),</span> generated by the whole line. On a compact space the two theories agree.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="first-betti-number">
+                <h2>First Betti number</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        \[ b_1(\Gamma)=\mathrm{rank}\,H_1(\Gamma;\mathbb{Z})=|E|-|V|+1, \]
+                        where the last equality uses that \(\Gamma\) is connected. It is the number of edges outside a spanning tree.
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        The number of independent loops. A tree has <span class="keep">\(b_1=0\),</span> a cycle has <span class="keep">\(b_1=1\),</span> and each new edge between existing vertices adds one.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="discrete-morse-function">
+                <h2>Discrete Morse function</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A function <span class="keep">\(f\colon K\to\mathbb{R}\),</span> giving one number to each cell, such that for every \(\sigma^{(p)}\in K\)
+                        \[ \begin{aligned} \#\{\tau^{(p+1)}&gt;\sigma \,:\, f(\tau)\le f(\sigma)\}&amp;\le 1,\\ \#\{\nu^{(p-1)}&lt;\sigma \,:\, f(\nu)\ge f(\sigma)\}&amp;\le 1. \end{aligned} \]
+                        On an open complex only the cells of \(K\) are counted, and at least one of the two numbers must be <span class="keep">\(0\).</span> On a regular CW complex this last condition holds automatically.
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        The values should increase with dimension, and each cell is allowed at most one exception. An exception pairs a cell with a neighbour one dimension higher, and the pair can be cancelled.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="critical-cell">
+                <h2>Critical cell</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        A cell \(\sigma^{(p)}\) is critical, of index <span class="keep">\(p\),</span> when both numbers above are <span class="keep">\(0\):</span>
+                        \[ \begin{aligned} f(\tau)&amp;&gt;f(\sigma)\ \text{ for all }\tau^{(p+1)}&gt;\sigma,\\ f(\nu)&amp;&lt;f(\sigma)\ \text{ for all }\nu^{(p-1)}&lt;\sigma. \end{aligned} \]
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        A cell with no exception, so nothing can cancel it. These cells play the part of the critical points of a smooth Morse function.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="gradient-path">
+                <h2>Gradient path</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        The gradient vector field of \(f\) is the set of pairs
+                        \[ V=\{\sigma^{(p)}&lt;\tau^{(p+1)} \,:\, f(\sigma)\ge f(\tau)\}. \]
+                        A gradient path is a sequence
+                        \[ \sigma_0,\tau_0,\sigma_1,\tau_1,\dots,\tau_{r-1},\sigma_r \]
+                        of \(p\)-cells \(\sigma_i\) and \((p+1)\)-cells \(\tau_i\) with \((\sigma_i&lt;\tau_i)\in V\) and <span class="keep">\(\tau_i&gt;\sigma_{i+1}\neq\sigma_i\).</span>
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        Step up through a pair, then down through a different face, and repeat. The value of \(f\) keeps falling along the way, so a path never returns to where it began.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="morse-complex">
+                <h2>Morse complex</h2>
+                <div class="definition">
+                    <h3>Definition</h3>
+                    <p>
+                        Let \(\mathcal{M}_p(f)\) be the free abelian group on the critical \(p\)-cells, with
+                        \[ \partial\tau=\sum_{\sigma}\Big(\sum_{\tilde\sigma^{(p-1)}&lt;\tau}[\tau:\tilde\sigma]\sum_{\gamma\colon\tilde\sigma\to\sigma}\mu(\gamma)\Big)\sigma , \]
+                        where \(\sigma\) runs over the critical \((p-1)\)-cells, \(\gamma\) over the gradient paths from \(\tilde\sigma\) to <span class="keep">\(\sigma\),</span> and \(\mu(\gamma)=\pm1\) is the multiplicity of <span class="keep">\(\gamma\).</span> 
+                    </p>
+                    <p>
+                        For an open complex <span class="keep">\(K\),</span> Knudson and Scoville show that
+                        \[ H_n(\mathcal{M}(f))\cong H_n^{BM}(K). \]
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        A much smaller chain complex that keeps only the critical cells and records how gradient paths join them. It gives the same homology with far less to compute.
+                    </p>
+                </div>
+            </article>
+
+            <article class="term" id="the-result">
+                <h2>The result</h2>
+                <div class="definition">
+                    <h3>Theorem</h3>
+                    <p>
+                        Let \(\Gamma\) be connected and simple, with <span class="keep">\(b=b_1(\Gamma)\).</span> Then
+                        \[ H_n^{BM}(C_2(\Gamma);\mathbb{Z})\cong\begin{cases}\mathbb{Z}^{\,b(b-1)/2}&amp; n=2,\\ (\mathbb{Z}/2)^{b}&amp; n=1,\\ 0&amp;\text{otherwise.}\end{cases} \]
+                    </p>
+                </div>
+                <div class="idea">
+                    <h3>Idea</h3>
+                    <p>
+                        Only the number of loops matters, not the shape of the graph. For a cycle, \(\mathrm{Sym}^2(\Gamma)\) is a Möbius band whose boundary is <span class="keep">\(\Delta\),</span> and the formula gives a single <span class="keep">\(\mathbb{Z}/2\).</span>
+                    </p>
+                </div>
+            </article>
+        </div>
 
         <p><a href="research.html#configuration-spaces">Back to the abstract</a></p>
     </section>
