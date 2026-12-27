@@ -15,10 +15,10 @@
     <meta property="og:url" content="https://munawar-hamiya.github.io/misc.html">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=7">
     <link rel="icon" type="image/png" href="favicon.png">
     <script defer src="rings.js"></script>
-    <script defer src="morse.js?v=2"></script>
+    <script defer src="morse.js?v=3"></script>
 
     <!-- Google structured information -->
     <script type="application/ld+json">
@@ -123,62 +123,53 @@
         <h2>Morse theory</h2>
 
         <div class="morse">
-            <div class="row">
-                <p>
-                    Take an arm with two joints. Its position is given by two angles, so all its
-                    positions together form a torus. The height of its tip is a Morse function on
-                    that torus.
-                </p>
-                <p>
-                    Now draw a line and allow only the positions whose tip is on or below it. Raise
-                    the line, and watch the space of allowed positions grow and change its homotopy
-                    type.
-                </p>
-            </div>
+            <p class="intro">
+                Stand the torus <i>S</i>¹ × <i>S</i>¹ upright and let <i>f</i> be the height. Move the slider to
+                choose a height <i>a</i>, and see the level subcomplex
+                <span class="keep"><i>M<sub>a</sub></i> = <i>f</i><sup> −1</sup>(−∞, <i>a</i>]</span>: everything at or below it.
+            </p>
 
             <div class="views">
-                <figure class="arm">
-                    <canvas role="img" aria-label="An arm with two joints, moving with its tip on or below a dotted line"></canvas>
-                    <figcaption><strong>The arm</strong><output for="height"></output></figcaption>
+                <div class="gauge">
+                    <ol class="critical">
+                        <li><button type="button" aria-label="Critical point of index 0, the bottom of the torus. Go just past it">index 0</button></li>
+                        <li><button type="button" aria-label="Critical point of index 1, the bottom of the hole. Go just past it">index 1</button></li>
+                        <li><button type="button" aria-label="Critical point of index 1, the top of the hole. Go just past it">index 1</button></li>
+                        <li><button type="button" aria-label="Critical point of index 2, the top of the torus. Go just past it">index 2</button></li>
+                    </ol>
+                    <input type="range" min="-1540" max="1540" step="10" value="0" aria-label="Height a" aria-orientation="vertical">
+                </div>
+                <figure class="torus">
+                    <canvas role="img" aria-label="An upright torus, coloured up to the chosen height, with its four critical points marked"></canvas>
+                    <figcaption>The torus <i>S</i>¹ × <i>S</i>¹</figcaption>
                 </figure>
-                <figure class="complex">
-                    <canvas role="img" aria-label="A torus cut into cells, with the cells of the level subcomplex filled in"></canvas>
-                    <figcaption><strong>Level subcomplex</strong><span class="shape"></span><span class="count-label">Euler characteristic:</span><span class="count"></span></figcaption>
+                <figure class="part">
+                    <canvas role="img" aria-label="The level subcomplex on its own"></canvas>
+                    <figcaption>Level subcomplex <i>M<sub>a</sub></i><strong class="shape">Empty</strong></figcaption>
                 </figure>
                 <figure class="type">
-                    <canvas role="img" aria-label="The level subcomplex shrinking to a simpler shape of the same homotopy type"></canvas>
-                    <figcaption><strong>Homotopy type</strong><span class="name" aria-live="polite"></span></figcaption>
+                    <canvas role="img" aria-label="The level subcomplex shrinking to a simpler space of the same homotopy type"></canvas>
+                    <figcaption>Homotopy type<strong class="name" aria-live="polite">Empty</strong></figcaption>
                 </figure>
             </div>
 
-            <label for="height">Height of the line</label>
-            <input id="height" type="range" min="-160" max="170" value="10">
-            <ol class="critical">
-                <li style="left: 0.00%"><button type="button" aria-label="Both parts hanging down, critical point of index 0. Go just past it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 3.2 L12.0 14.2" stroke="#2b7043"/><path d="M12.0 14.2 L12.0 20.8" stroke="#9a2318"/><circle cx="12.0" cy="3.2" r="2"/></svg><span>index 0</span></button></li>
-                <li style="left: 36.36%"><button type="button" aria-label="Lower part up, critical point of index 1. Go just past it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 6.5 L10.4 17.5" stroke="#2b7043"/><path d="M10.4 17.5 L13.6 11.7" stroke="#9a2318"/><circle cx="10.4" cy="6.5" r="2"/></svg><span>index 1</span></button></li>
-                <li style="left: 60.61%"><button type="button" aria-label="Upper part up, critical point of index 1. Go just past it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17.0 L14.4 7.0" stroke="#2b7043"/><path d="M14.4 7.0 L14.4 13.6" stroke="#9a2318"/><circle cx="9.6" cy="17.0" r="2"/></svg><span>index 1</span></button></li>
-                <li style="left: 96.97%"><button type="button" aria-label="Both parts up, critical point of index 2. Go just past it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 20.8 L12.0 9.8" stroke="#2b7043"/><path d="M12.0 9.8 L12.0 3.2" stroke="#9a2318"/><circle cx="12.0" cy="20.8" r="2"/></svg><span>index 2</span></button></li>
-            </ol>
-
             <div class="controls">
-                <button type="button" class="solid play">Raise the line</button>
+                <button type="button" class="solid play">Play</button>
                 <button type="button" class="again">Shrink it again</button>
-                <button type="button" class="sway">Stop the arm</button>
             </div>
 
             <div class="row deep">
                 <p>
-                    The homotopy type changes only when the line passes one of four critical points,
-                    the positions where the arm can balance. The index counts the independent ways
-                    the tip can fall from there. Passing a critical point of index <i>k</i> attaches
-                    one cell of dimension <i>k</i>: a point, two arcs, and finally a disc.
+                    If no critical value lies in [<i>a</i>, <i>b</i>], then <i>M<sub>a</sub></i> is a deformation retract of
+                    <i>M<sub>b</sub></i>, and nothing changes but size. If exactly one critical point lies between them,
+                    of index <i>k</i>, then <i>M<sub>b</sub></i> has the homotopy type of <i>M<sub>a</sub></i> with a
+                    <i>k</i>-cell attached.
                 </p>
                 <p>
-                    The dot on the torus is the arm’s position. The
-                    <strong style="color: var(--red)">red loop</strong> is a full turn of the lower
-                    joint and the <strong style="color: var(--green)">green loop</strong> a full turn
-                    of the upper one. The space of positions is a configuration space, like the one in
-                    <a href="research.html#configuration-spaces">my preprint</a>.
+                    So the torus is built from four cells: a point at the bottom, an arc at each end of the hole, and a
+                    disc at the top. The <strong style="color: var(--red)">red circle</strong> goes round the tube and the
+                    <strong style="color: var(--green)">green circle</strong> goes round the hole.
+                    <a href="research.html#configuration-spaces">My preprint</a> uses the discrete version of this idea.
                 </p>
             </div>
         </div>

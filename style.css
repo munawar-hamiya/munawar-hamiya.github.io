@@ -260,27 +260,35 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
 
 /* Morse function */
 
-.morse > .row { gap: 0 56px; }
-.morse > .row p { font-size: 1.25rem; }
-.morse > .row.deep { margin-top: 48px; padding-bottom: 0; }
-.morse > .row.deep p { font-size: 1.125rem; }
-.views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 28px; }
+.morse .intro { max-width: 40em; margin-bottom: 2rem; font-size: 1.25rem; }
+.morse > .row.deep { gap: 16px 56px; margin-top: 48px; padding-bottom: 0; }
+.views { display: grid; grid-template-columns: 124px repeat(3, minmax(0, 1fr)); gap: 20px; }
 .views figure { margin: 0; }
-.views canvas { width: 100%; aspect-ratio: 1; background: #eef1ea; }
-.complex canvas, .type canvas { cursor: grab; touch-action: pan-y; }
-.views figcaption { display: flex; flex-direction: column; margin-top: 12px; line-height: 1.4; }
-.views .shape, .views .name { font-size: 1.5rem; font-weight: 700; font-stretch: 85%; line-height: 1.2; }
-.views .count, .views .count-label { font-size: 1rem; }
-.views .count-label { margin-top: 4px; }
-.morse label { font-weight: 700; }
-.morse input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
-.critical { position: relative; height: 84px; margin: 0 8px; padding: 0; list-style: none; }
-.critical li { position: absolute; transform: translateX(-50%); }
-.critical button { display: flex; flex-direction: column; align-items: center; min-height: 0; width: 72px; padding: 4px 0; border: 0; font-size: 1rem; line-height: 1.2; }
-.critical svg { width: 48px; height: 48px; border: 2px solid transparent; }
-.critical path { fill: none; stroke-width: 2.4; stroke-linecap: round; }
-.critical circle { fill: var(--ink); }
-.critical .passed svg { border-color: var(--ink); background: var(--bamboo); }
+.views canvas { width: 100%; height: clamp(300px, 32vw, 410px); background: #eef1ea; cursor: grab; touch-action: pan-y; }
+.views figcaption { margin-top: 12px; line-height: 1.4; }
+.views sub, .morse sub { line-height: 0; }
+.views strong { display: block; font-size: 1.5rem; font-stretch: 85%; line-height: 1.2; }
+
+/* The slider is a horizontal one turned upright, so that it works in every browser */
+.gauge { position: relative; }
+.gauge input {
+    position: absolute;
+    left: 104px;
+    height: 40px;
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    appearance: none;
+    background: linear-gradient(var(--ink), var(--ink)) center / 100% 4px no-repeat;
+    cursor: pointer;
+    touch-action: none;
+}
+.gauge input::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--red); }
+.gauge input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--red); }
+.critical { margin: 0; padding: 0; list-style: none; }
+.critical li { position: absolute; left: 0; transform: translateY(-50%); }
+.critical button { min-height: 36px; width: 80px; padding: 0; border: 0; font-size: 1rem; text-align: left; color: #51707b; }
+.critical button::after { content: ""; position: absolute; top: 50%; left: 66px; width: 20px; height: 2px; background: currentColor; }
+.critical .passed { color: var(--ink); }
 
 
 /* Footer */
@@ -306,15 +314,16 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
     .graph .stage { aspect-ratio: 1; margin-top: 44px; }
     .rings button { padding: 0 15px; }
 
-    .morse > .row { gap: 16px; }
-    .views { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .views .complex { grid-column: 1 / -1; order: -1; }
-    .views .complex canvas { aspect-ratio: 1.35; }
-    .views .shape, .views .name { font-size: 1.25rem; }
-    .morse .controls button { padding: 0 15px; }
-    .critical { margin: 0 22px; }
-    .critical button { width: 60px; }
-    .morse input { width: calc(100% - 28px); margin: 0 14px; }
+    .views { grid-template-columns: 96px repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .views .torus { grid-column: 2 / -1; }
+    .views .part { grid-column: 1 / 3; }
+    .views .part, .views .type { width: calc((100vw - 2 * var(--side) - 16px) / 2); }
+    .views .type { justify-self: end; }
+    .views .part canvas, .views .type canvas { height: 190px; }
+    .views strong { font-size: 1.25rem; }
+    .gauge input { left: 82px; }
+    .critical button { width: 62px; }
+    .critical button::after { left: 56px; width: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
