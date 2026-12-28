@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mathematics of music | Munawar Khan</title>
+    <meta name="description" content="An interactive page on harmonics, why there are twelve notes, the circle of fifths as multiplication by 7, and the chords that triangulate a torus.">
+    <link rel="canonical" href="https://munawar-hamiya.github.io/music-mathematics.html">
+
+    <meta property="og:title" content="Mathematics of music | Munawar Khan">
+    <meta property="og:description" content="An interactive page on harmonics, why there are twelve notes, the circle of fifths as multiplication by 7, and the chords that triangulate a torus.">
+    <meta property="og:image" content="https://munawar-hamiya.github.io/share.jpg">
+    <meta property="og:url" content="https://munawar-hamiya.github.io/music-mathematics.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script defer src="music.js"></script>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+    <nav aria-label="Main navigation">
+        <a class="home" href="index.html">Munawar Khan</a>
+        <a href="index.html">About Me</a>
+        <a href="research.html">Research</a>
+        <a href="cv.html">CV</a>
+        <a href="misc.html" aria-current="true">Misc</a>
+    </nav>
+
+    <h1>Mathematics of music</h1>
+
+    <p class="lead">
+        Where the fifth comes from, why there are twelve notes, and how scales and chords
+        become arithmetic and topology. Press anything to hear it.
+    </p>
+</header>
+
+<main id="main">
+    <section class="music">
+        <div class="pick parts" role="group" aria-label="Choose a part">
+            <button type="button" data-part="harmonics">Harmonics</button>
+            <button type="button" data-part="twelve-notes">Twelve notes</button>
+            <button type="button" data-part="circle-of-fifths">Circle of fifths</button>
+            <button type="button" data-part="chords-on-a-torus">Chords on a torus</button>
+        </div>
+
+        <div class="keys"><div class="keyboard" role="group" aria-label="Piano keyboard"></div></div>
+
+        <!-- 1 -->
+        <div class="part" id="part-harmonics">
+            <div class="plate strings" role="group" aria-label="The first eight harmonics"></div>
+            <div class="words-side">
+                <h2>Harmonics</h2>
+                <p>
+                    A string of length <i>L</i>, fixed at both ends, can vibrate in <i>n</i> equal parts for
+                    <i>n</i> = 1, 2, 3, … The shape is sin(<i>nπx</i>/<i>L</i>). If the whole string vibrates
+                    <i>f</i> times a second, then <i>n</i> parts vibrate <i>nf</i> times a second.
+                </p>
+                <p class="now"></p>
+                <p class="verdict" aria-live="polite"></p>
+                <div class="controls">
+                    <button type="button" class="solid string-sound">Hear the harmonic</button>
+                    <button type="button" class="key-sound">Hear the piano key</button>
+                    <button type="button" class="all">Play 1 to 8</button>
+                </div>
+            </div>
+            <p class="fact">
+                <strong>Ratios are intervals.</strong> The octave is 2:1 and the perfect fifth is 3:2. To add
+                intervals we multiply ratios, so we measure a ratio <i>r</i> by its logarithm, 1200&nbsp;log<sub>2</sub>&nbsp;<i>r</i>
+                cents. An octave is 1200 cents, and neighbouring piano keys are 100 cents apart.
+            </p>
+        </div>
+
+        <!-- 2 -->
+        <div class="part" id="part-twelve-notes">
+            <div class="plate"><svg viewBox="0 0 480 480" role="img" aria-label="Pure fifths marked around a circle that represents one octave"></svg></div>
+            <div class="words-side">
+                <h2>Why twelve notes</h2>
+                <p>
+                    One turn of this circle is one octave, so C is both the start and the end. Go up from C by pure
+                    fifths, 3:2 each time. The grey lines are twelve equal steps.
+                </p>
+                <p class="now"></p>
+                <p class="verdict" aria-live="polite"></p>
+                <div class="controls">
+                    <button type="button" class="solid add">Add a fifth</button>
+                    <button type="button" class="go">Play twelve</button>
+                    <button type="button" class="gap-sound">Hear it against C</button>
+                    <button type="button" class="again">Start again</button>
+                </div>
+                <h3>Jump to the closest returns</h3>
+                <div class="choices stops" role="group" aria-label="Number of fifths">
+                    <button type="button">5</button>
+                    <button type="button">12</button>
+                    <button type="button">41</button>
+                    <button type="button">53</button>
+                </div>
+            </div>
+            <div class="fact">
+                <p>
+                    <strong>The circle never closes.</strong> If (3/2)<sup><i>m</i></sup> = 2<sup><i>n</i></sup> with
+                    <i>m</i> ≥ 1, then 3<sup><i>m</i></sup> = 2<sup><i>m</i>+<i>n</i></sup>, and an odd number would be even.
+                </p>
+                <p>
+                    <strong>Twelve comes close.</strong> The continued fraction log<sub>2</sub>(3/2) = [0; 1, 1, 2, 2, 3, 1, …]
+                    gives the approximations 1/2, 3/5, 7/12, 24/41, 31/53. The third says that 12 fifths are nearly
+                    7 octaves. The piano makes this exact: its fifth is 7/12 of an octave, 700 cents instead of 701.955.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="part" id="part-circle-of-fifths">
+            <div class="plate circle"><svg viewBox="0 0 480 480" role="group" aria-label="The twelve notes on a circle"></svg></div>
+            <div class="words-side">
+                <h2>Circle of fifths</h2>
+                <p>
+                    Number the notes C = 0, D♭ = 1, up to B = 11. They form the group <b>Z</b>/12, and a fifth is 7 steps.
+                    The map <i>x</i> ↦ 7<i>x</i> turns the order of semitones into the order of fifths.
+                </p>
+                <div class="choices order" role="group" aria-label="Order of the notes">
+                    <button type="button">Order of fifths</button>
+                    <button type="button">Order of semitones</button>
+                </div>
+                <h3>Scale</h3>
+                <div class="choices scales" role="group" aria-label="Scale">
+                    <button type="button" data-scale="major">Major</button>
+                    <button type="button" data-scale="pentatonic">Pentatonic</button>
+                    <button type="button" data-scale="whole tone">Whole tone</button>
+                    <button type="button" data-scale="melody">Baig-e-Dani</button>
+                </div>
+                <p class="now"></p>
+                <p class="verdict" aria-live="polite"></p>
+                <div class="controls">
+                    <button type="button" class="solid play">Play the scale</button>
+                    <button type="button" class="up">Up a fifth</button>
+                    <button type="button" class="down">Down a fifth</button>
+                </div>
+                <p class="hint">Click a note on the circle to start the scale there.</p>
+            </div>
+            <div class="fact">
+                <p>
+                    <strong>Why every note appears once.</strong> 7 is a unit mod 12, because <span class="keep">7 · 7 = 49 ≡ 1</span>. Also
+                    <span class="keep">7<i>x</i> = <i>x</i> + 6<i>x</i></span>, so when the order changes, even notes stay and odd notes cross to the opposite side.
+                </p>
+                <p>
+                    <strong>Why keys differ by one sharp or flat.</strong> A major scale is 7 neighbours. One step along the
+                    circle drops the note at one end and adds the note 7 fifths further on. Since <span class="keep">7 · 7 ≡ 1</span>, the new
+                    note is one semitone above the old one.
+                </p>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="part" id="part-chords-on-a-torus">
+            <div class="plate net"><svg viewBox="0 0 750 402" role="group" aria-label="Twelve notes and twenty-four triangles, one for each major and minor chord"></svg></div>
+            <div class="plate"><canvas role="img" aria-label="The same triangles on a torus, with the chosen chord in front"></canvas></div>
+            <div class="words-side later">
+                <h2>Chords on a torus</h2>
+                <p>
+                    Join two notes when they are a fifth, a major third or a minor third apart. The triangles are then
+                    the major and minor chords. This picture is called the Tonnetz.
+                </p>
+                <p class="hint">
+                    Notes with the same name are the same point. Glue top to bottom and left to right, and
+                    you get the torus. The dark lines are the fifths.
+                </p>
+            </div>
+            <div class="words-side">
+                <p class="now"></p>
+                <p class="verdict" aria-live="polite"></p>
+                <h3>Cross an edge</h3>
+                <div class="choices cross" role="group" aria-label="Cross an edge">
+                    <button type="button" data-move="P"></button>
+                    <button type="button" data-move="R"></button>
+                    <button type="button" data-move="L"></button>
+                </div>
+                <div class="controls">
+                    <button type="button" class="solid walk">Walk through all 24</button>
+                </div>
+            </div>
+            <div class="fact">
+                <p>
+                    <strong>Why a torus.</strong> There are 12 notes, 36 edges and 24 triangles, so the Euler characteristic is
+                    12 − 36 + 24 = 0. The surface is closed, connected and orientable, so it is a torus.
+                </p>
+                <p>
+                    <strong>The circle of fifths lives on it.</strong> The dark lines join up into one closed curve through all twelve
+                    notes. It goes three times around the torus one way while it goes once around the other way.
+                </p>
+            </div>
+        </div>
+
+        <p class="back"><a href="misc.html#music">Back to Misc</a></p>
+    </section>
+</main>
+
+<footer class="bottom" id="contact">
+    <p class="mail">munawarhamiya8 [at] gmail [dot] com</p>
+    <p>Lahore, Pakistan</p>
+</footer>
+
+</body>
+
+</html>
