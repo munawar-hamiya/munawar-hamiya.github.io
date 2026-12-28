@@ -211,7 +211,8 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
 
 /* Two cats on a graph */
 
-.graph { background: var(--green); color: #fff; padding: clamp(20px, 3vw, 40px); margin-bottom: 56px; }
+.graph { background: var(--green); color: #fff; padding: clamp(20px, 3vw, 40px); }
+.graph a { color: #fff; }
 .graph .stage { position: relative; aspect-ratio: 1200 / 520; margin-top: 28px; }
 .graph .stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .graph .stage > svg.cats { pointer-events: none; }
@@ -291,29 +292,59 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
 .critical .passed { color: var(--ink); }
 
 
-/* Discrete gradient field */
+/* Discrete Morse theory */
 
-.discrete { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px 56px; align-items: center; }
+.discrete { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; }
+.discrete .intro { grid-column: 1 / -1; max-width: 44em; margin: 0; font-size: 1.25rem; }
+.discrete h4 { margin: 22px 0 6px; font-size: 1.0625rem; line-height: 1.3; }
+.discrete .title { font-size: 2rem; }
+.discrete .hint { margin: 12px 0 0; font-size: 1rem; }
+.discrete button:disabled { opacity: 0.35; cursor: default; background: transparent; }
+
+.pick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pick span { margin-right: 8px; font-weight: 700; }
+.pick button { min-width: 46px; min-height: 46px; padding: 0 10px; }
+.pick .make { margin-left: 12px; padding: 0 20px; }
+
 .field { background: #eef1ea; }
-.field svg { width: 100%; max-height: 620px; margin: auto; touch-action: manipulation; }
+.field svg { width: 100%; height: auto; touch-action: manipulation; }
 .field polygon { fill: #eadfb9; }
 .field line { stroke: #8fa3a8; stroke-width: 3; stroke-linecap: round; }
 .field circle { fill: var(--ink); }
-.field polygon.left { fill: #d58f84; }
-.field line.left { stroke: var(--red); stroke-width: 9; }
-.field circle.left { fill: var(--red); stroke: #eef1ea; stroke-width: 3; }
-.field .away { opacity: 0.1; }
+.field text { font-size: 18px; font-weight: 600; text-anchor: middle; fill: #51707b; }
+.field polygon.critical { fill: #d58f84; }
+.field line.critical { stroke: var(--red); stroke-width: 9; }
+.field circle.critical { fill: var(--red); stroke: #eef1ea; stroke-width: 3; }
+.field .away { opacity: 0.16; }
 .field .arrow path { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; }
 .field .arrow .tip { fill: var(--ink); stroke: none; }
-.field .maybe, .field .remove { opacity: 0.4; }
+.field .can { opacity: 0.4; }
+.field polygon.can { opacity: 0.3; }
+.field .can.over { opacity: 1; }
 .field .looping > :not(.closed) { opacity: 0.22; }
-.discrete .intro { font-size: 1.25rem; }
-.discrete h3 { margin-top: 28px; font-size: 1.125rem; }
-.counts { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0 0 8px; padding: 0; list-style: none; }
-.counts b { font-size: 2.75rem; font-stretch: 75%; line-height: 1.15; color: var(--red); }
-.discrete .verdict { min-height: 4.7em; }
-.discrete .controls { gap: 10px; margin-top: 0; }
-.discrete .hint { margin-top: 14px; font-size: 1rem; }
+
+.discrete .verdict { min-height: 4.7em; margin: 12px 0 0; }
+.now { display: flex; align-items: center; gap: 18px; min-height: 64px; }
+.now strong { display: block; font-size: 1.6rem; font-stretch: 85%; line-height: 1.15; }
+.now svg, .card svg { flex: none; max-width: 100%; height: 56px; width: auto; }
+.counts { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.counts b { font-size: 2.5rem; font-stretch: 75%; line-height: 1.1; color: var(--red); }
+.discrete .controls { gap: 10px; margin-top: 20px; }
+.boards, .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.boards { margin-top: 14px; }
+.boards button, .tools button { min-height: 44px; padding: 0 14px; font-size: 1rem; }
+
+.discrete:not(.own) .for-own, .discrete:not(.own) .boards, .discrete.own .for-example { display: none; }
+
+.changes { grid-column: 1 / -1; }
+.changes h4 { margin-top: 0; }
+.strip { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.card { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; width: 172px; height: 100%; min-height: 138px; padding: 12px 8px; border: 2px solid #c4cec6; font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.card small { font-size: 0.9375rem; font-weight: 400; }
+.card.here { border-color: var(--ink); background: #eef1ea; }
+.card.later { opacity: 0.4; }
+.many { margin: 0; }
+.many:empty { display: none; }
 .discrete .theorem { grid-column: 1 / -1; max-width: 46em; padding-top: 24px; border-top: 1px solid #c4cec6; }
 
 
@@ -350,6 +381,9 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
     .gauge input { left: 82px; }
     .discrete { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .discrete .controls button { padding: 0 15px; }
+    .pick span { flex-basis: 100%; }
+    .pick .make { margin-left: 0; }
+    .card { width: calc((100vw - 2 * var(--side) - 10px) / 2); }
     .critical button { width: 62px; }
     .critical button::after { left: 56px; width: 12px; }
 }

@@ -15,11 +15,12 @@
     <meta property="og:url" content="https://munawar-hamiya.github.io/misc.html">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
     <link rel="icon" type="image/png" href="favicon.png">
     <script defer src="rings.js"></script>
     <script defer src="morse.js?v=10"></script>
-    <script defer src="discrete.js"></script>
+    <script defer src="discrete.js?v=2"></script>
+    <script defer src="cats.js"></script>
 
     <!-- Google structured information -->
     <script type="application/ld+json">
@@ -180,27 +181,56 @@
         <h2>Discrete Morse theory</h2>
 
         <div class="discrete">
+            <p class="intro">
+                On a cell complex, an arrow pairs a cell with a cell one dimension higher that has it as a face. Use each
+                cell at most once, and let no path of arrows close up. This is a <strong>discrete gradient field</strong>.
+                The cells left over, in red, are <strong style="color: var(--red)">critical</strong>.
+            </p>
+
+            <div class="pick" role="group" aria-label="Choose an example">
+                <span>Examples</span>
+                <button type="button" class="make">Build your own</button>
+            </div>
+
             <div class="field">
-                <svg viewBox="0 0 560 600" role="img" aria-label="A ring made of nine triangles, with arrows that pair its cells. The cells without an arrow are red."></svg>
+                <svg viewBox="0 0 560 540" role="img"></svg>
             </div>
 
             <div class="side">
-                <p class="intro">
-                    An arrow pairs a cell with a cell one dimension higher that has it as a face. Use each cell at
-                    most once, and let no path of arrows close up. This is a <strong>discrete gradient field</strong>,
-                    and the cells left over are <strong style="color: var(--red)">critical</strong>.
-                </p>
-
-                <h3>Critical cells</h3>
-                <ul class="counts"><li></li><li></li><li></li></ul>
+                <h3 class="title"></h3>
+                <div class="boards" role="group" aria-label="Choose a board"></div>
                 <p class="verdict" aria-live="polite"></p>
 
-                <div class="controls">
-                    <button type="button" class="solid build">Build it up</button>
+                <h4>Homotopy type</h4>
+                <div class="now"></div>
+
+                <h4>Critical cells</h4>
+                <ul class="counts"><li>0-cells <b></b></li><li>1-cells <b></b></li><li>2-cells <b></b></li></ul>
+
+                <div class="controls for-example">
+                    <button type="button" class="solid play">Play</button>
+                    <button type="button" class="step">Next step</button>
                     <button type="button" class="clear">Clear the arrows</button>
                     <button type="button" class="fill">Draw them for me</button>
                 </div>
-                <p class="hint">Click beside a cell to draw an arrow. Click an arrow to remove it.</p>
+                <p class="hint for-example">Click beside a cell to draw an arrow, and click an arrow to remove it.</p>
+
+                <div class="for-own">
+                    <h4>Add to the board</h4>
+                    <div class="tools" role="group" aria-label="What to add"></div>
+                    <p class="hint">Choose what to add, then click one of the places marked on the board.</p>
+                    <div class="controls">
+                        <button type="button" class="undo">Undo</button>
+                        <button type="button" class="again">Start again</button>
+                    </div>
+                </div>
+                <p class="hint glue">Points with the same number are the same vertex, and the edges between them are glued.</p>
+            </div>
+
+            <div class="changes">
+                <h4>How the homotopy type changes</h4>
+                <ol class="strip"></ol>
+                <p class="many"></p>
             </div>
 
             <p class="theorem">
@@ -230,11 +260,81 @@
     <div class="pair" id="cats">
         <div class="words">
             <h2>Cats</h2>
-            <p>One on my arm, one on the stairs. Two more are out walking on <a href="research.html#configuration-spaces">a graph</a>.</p>
+            <p>One on my arm, one on the stairs. Two more are out walking on the graph below.</p>
             <p>I also enjoy programming, and learning about topics beyond my main field of study.</p>
         </div>
         <img src="munawar-kitten-1280.jpg" srcset="munawar-kitten-720.jpg 720w, munawar-kitten-1280.jpg 1280w" sizes="(max-width: 900px) 100vw, 50vw" width="1280" height="1273" alt="Munawar Khan playing the bansuri on a staircase with a ginger and white kitten resting on his arm, and a black and white cat on the stairs behind" style="object-position: 50% 40%" loading="lazy">
     </div>
+
+    <section id="two-cats">
+        <div class="graph">
+            <p style="font-size: 1.25rem">
+                Here are two particles on a graph, played by cats. They never share a spot, and
+                we don’t mind which cat is which. Every way they can sit is one point of a
+                    configuration space, the subject of <a href="research.html#configuration-spaces">my preprint</a>. Choose a vertex to call a cat over.
+            </p>
+
+            <div class="stage">
+                <svg class="edges" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="90" y1="110" x2="430" y2="60"/>
+                <line x1="430" y1="60" x2="800" y2="80"/>
+                <line x1="800" y1="80" x2="1110" y2="210"/>
+                <line x1="1110" y1="210" x2="880" y2="430"/>
+                <line x1="880" y1="430" x2="510" y2="470"/>
+                <line x1="510" y1="470" x2="140" y2="390"/>
+                <line x1="140" y1="390" x2="90" y2="110"/>
+                <line x1="90" y1="110" x2="560" y2="240"/>
+                <line x1="430" y1="60" x2="560" y2="240"/>
+                <line x1="510" y1="470" x2="560" y2="240"/>
+                <line x1="880" y1="430" x2="560" y2="240"/>
+                <line x1="800" y1="80" x2="560" y2="240"/>
+                <line x1="140" y1="390" x2="560" y2="240" class="added" style="display: none"/>
+                <line x1="800" y1="80" x2="880" y2="430" class="added" style="display: none"/>
+                </svg>
+            <button type="button" aria-label="Call a cat to vertex 1" style="left: 7.5%; top: 21.15%"></button>
+            <button type="button" aria-label="Call a cat to vertex 2" style="left: 35.83%; top: 11.54%"></button>
+            <button type="button" aria-label="Call a cat to vertex 3" style="left: 66.67%; top: 15.38%"></button>
+            <button type="button" aria-label="Call a cat to vertex 4" style="left: 92.5%; top: 40.38%"></button>
+            <button type="button" aria-label="Call a cat to vertex 5" style="left: 73.33%; top: 82.69%"></button>
+            <button type="button" aria-label="Call a cat to vertex 6" style="left: 42.5%; top: 90.38%"></button>
+            <button type="button" aria-label="Call a cat to vertex 7" style="left: 11.67%; top: 75%"></button>
+            <button type="button" aria-label="Call a cat to vertex 8" style="left: 46.67%; top: 46.15%"></button>
+                <svg class="cats" viewBox="0 0 1200 520" role="img" aria-label="Two cats on different vertices of a graph, one ginger and white, one black and white">
+                <g class="cat" transform="translate(90 102) scale(1.35 1.35)">
+                    <path d="M-23 -20 C-40 -20 -45 -38 -33 -49" fill="none" stroke="#e88a2e" stroke-width="7" stroke-linecap="round"/>
+                    <path class="back" d="M-14 -13 L-14 -3 M12 -13 L12 -3" fill="none" stroke="#dfe5df" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-28 -18 C-29 -33 -12 -34 4 -33 C18 -33 24 -28 23 -18 C22 -9 14 -9 -2 -9 C-18 -9 -27 -9 -28 -18 Z" fill="#fff"/>
+                    <path class="front" d="M-22 -13 L-22 -3 M19 -13 L19 -3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-25 -28 C-18 -35 -4 -34 5 -33 C6 -22 -10 -17 -26 -22 Z" fill="#e88a2e"/>
+                    <circle cx="25" cy="-39" r="13.5" fill="#fff"/>
+                    <path d="M13 -45 L14 -61 L25 -52 Z M25 -52 L35 -61 L37 -45 Z" fill="#e88a2e"/>
+                    <path d="M11.7 -41 A13.5 13.5 0 0 1 38.3 -41 C33 -38 29 -42 26 -47 C22 -40 16 -38 11.7 -41 Z" fill="#e88a2e"/>
+                    <circle cx="22" cy="-37.5" r="1.9" fill="#1c1c1c"/><circle cx="32" cy="-37.5" r="1.9" fill="#1c1c1c"/>
+                    <path d="M25.4 -33.6 L29 -33.6 L27.2 -31.4 Z" fill="#d9667a"/>
+                </g>
+                <g class="cat" transform="translate(880 422) scale(-1.35 1.35)">
+                    <path d="M-23 -20 C-40 -20 -45 -38 -33 -49" fill="none" stroke="#1f1f22" stroke-width="7" stroke-linecap="round"/>
+                    <path class="back" d="M-14 -13 L-14 -3 M12 -13 L12 -3" fill="none" stroke="#dfe5df" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-28 -18 C-29 -33 -12 -34 4 -33 C18 -33 24 -28 23 -18 C22 -9 14 -9 -2 -9 C-18 -9 -27 -9 -28 -18 Z" fill="#fff"/>
+                    <path class="front" d="M-22 -13 L-22 -3 M19 -13 L19 -3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-25 -28 C-18 -35 -4 -34 5 -33 C6 -22 -10 -17 -26 -22 Z" fill="#1f1f22"/>
+                    <circle cx="25" cy="-39" r="13.5" fill="#fff"/>
+                    <path d="M13 -45 L14 -61 L25 -52 Z M25 -52 L35 -61 L37 -45 Z" fill="#1f1f22"/>
+                    <path d="M11.7 -41 A13.5 13.5 0 0 1 38.3 -41 C33 -38 29 -42 26 -47 C22 -40 16 -38 11.7 -41 Z" fill="#1f1f22"/>
+                    <circle cx="22" cy="-37.5" r="1.9" fill="#1c1c1c"/><circle cx="32" cy="-37.5" r="1.9" fill="#1c1c1c"/>
+                    <path d="M25.4 -33.6 L29 -33.6 L27.2 -31.4 Z" fill="#d9667a"/>
+                </g>
+                </svg>
+            </div>
+
+            <div class="controls">
+                <p>
+                    <span class="count" aria-live="polite">This graph has 8 vertices and 12 edges, so its first Betti number is 5.</span>
+                </p>
+                <button type="button" class="more">Add an edge</button>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer class="bottom" id="contact">
