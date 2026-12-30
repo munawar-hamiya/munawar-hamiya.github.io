@@ -1,5 +1,4 @@
-// Mathematics of music: one keyboard and four parts.
-//   1. harmonics   2. pure fifths around the octave   3. the circle of fifths   4. chords on a torus
+// Mathematics of music: the interactive pictures of the article, in order.
 // Notes are numbered from C = 0 to B = 11. Keys use MIDI numbers, so C4 is 60.
 (() => {
     const page = document.querySelector('.music');
@@ -79,40 +78,9 @@
     }
 
 
-    // ---- the keyboard
+    // ---- a keyboard: a row of keys that can be lit, flashed and pressed
 
-    const board = $('.keyboard');
-    let keys = new Map(), low = 0, high = 0, heard = () => {};
-
-    function keyboard(from, to) {
-        if (from === low && to === high) return;
-        low = from; high = to;
-        keys = new Map();
-        board.replaceChildren();
-        const black = (m) => [1, 3, 6, 8, 10].includes(mod(m));
-        let whites = 0;
-        for (let m = from; m <= to; m++) whites += !black(m);
-        board.style.setProperty('--whites', whites);
-        for (let m = from, before = 0; m <= to; m++) {
-            const key = document.createElement('button');
-            key.type = 'button';
-            key.className = black(m) ? 'black' : 'white';
-            key.setAttribute('aria-label', keyName(m));
-            key.append(document.createElement('span'));
-            if (black(m)) key.style.left = `${100 * before / whites}%`; else before++;
-            key.addEventListener('click', () => { stop(); press(m); });
-            keys.set(m, key);
-            board.append(key);
-        }
-    }
-
-    // Shows a set of keys; labels maps a key to the text written on it.
-    function light(labels) {
-        for (const [m, key] of keys) {
-            key.classList.toggle('lit', labels.has(m));
-            key.firstChild.textContent = labels.get(m) || '';
-        }
-    }
+    const black = (m) => [1, 3, 6, 8, 10].includes(mod(m));
 
     function flash(node, time = 380) {
         if (!node) return;
@@ -121,18 +89,131 @@
         node.off = setTimeout(() => node.classList.remove('on'), time);
     }
 
-    function press(m, length) {
-        piano(hertz(m), length);
-        flash(keys.get(m));
-        heard(mod(m));
+    function keyboard(board, from, to, heard = () => {}) {
+        const keys = new Map();
+
+        function press(m, length) {
+            piano(hertz(m), length);
+            flash(keys.get(m));
+            heard(mod(m));
+        }
+
+        function range(low, high) {
+            keys.clear();
+            board.replaceChildren();
+            let whites = 0;
+            for (let m = low; m <= high; m++) whites += !black(m);
+            board.style.setProperty('--whites', whites);
+            for (let m = low, before = 0; m <= high; m++) {
+                const key = document.createElement('button');
+                key.type = 'button';
+                key.className = black(m) ? 'black' : 'white';
+                key.setAttribute('aria-label', keyName(m));
+                key.append(document.createElement('span'));
+                if (black(m)) key.style.left = `${100 * before / whites}%`; else before++;
+                key.addEventListener('click', () => { stop(); press(m); });
+                keys.set(m, key);
+                board.append(key);
+            }
+        }
+
+        // labels maps each lit key to the text written on it
+        function light(labels) {
+            for (const [m, key] of keys) {
+                key.classList.toggle('lit', labels.has(m));
+                key.firstChild.textContent = labels.get(m) || '';
+            }
+        }
+
+        range(from, to);
+        return { keys, range, light, press };
     }
 
 
-    // ---- 1. harmonics of C4
+    // ---- 1. the plucked string: the exact solution of the wave equation, up to 60 terms
 
-    const harmonics = (() => {
+    (() => {
+        const lab = $('#lab-string'), svg = $('svg', lab), slider = $('input', lab), TERMS = 60;
+        make('line', { x1: 20, y1: 110, x2: 780, y2: 110, class: 'rest' }, svg);
+        const path = make('path', { class: 'string' }, svg);
+        for (const cx of [20, 780]) make('circle', { cx, cy: 110, r: 7, class: 'end' }, svg);
+        const hand = make('circle', { r: 11, class: 'hand' }, svg);
+
+        const bars = $('.bars', lab);
+        const columns = Array.from({ length: 10 }, (_, i) => {
+            make('text', { x: 26 + 38.5 * i, y: 184 }, bars).textContent = i + 1;
+            return make('rect', { x: 13 + 38.5 * i, width: 26 }, bars);
+        });
+
+        let at = 1 / 2, name = [1, 2], a = [], frame = 0;
+        const gcd = (x, y) => (y ? gcd(y, x % y) : x);
+
+        function draw(turn) {
+            let d = '';
+            const waves = a.map((an, i) => an * Math.cos(2 * Math.PI * (i + 1) * turn));
+            for (let k = 0; k <= 190; k++) {
+                let u = 0;
+                for (let n = 1; n <= TERMS; n++) u += waves[n - 1] * Math.sin(n * Math.PI * k / 190);
+                d += `${k ? 'L' : 'M'}${20 + 4 * k} ${(110 - 84 * u).toFixed(1)}`;
+            }
+            path.setAttribute('d', d);
+        }
+
+        // plucks at the fraction p = top/bottom of the length
+        function place(top, bottom) {
+            const g = gcd(top, bottom);
+            name = [top / g, bottom / g];
+            at = top / bottom;
+            a = Array.from({ length: TERMS }, (_, i) => 2 * Math.sin((i + 1) * Math.PI * at) / (Math.PI ** 2 * (i + 1) ** 2 * at * (1 - at)));
+            cancelAnimationFrame(frame);
+            draw(0);
+            hand.setAttribute('cx', 20 + 760 * at);
+            hand.setAttribute('cy', 26);
+            hand.style.opacity = 1;
+            slider.value = 100 * at;
+            const most = Math.abs(a[0]);
+            columns.forEach((bar, i) => {
+                const height = 150 * Math.abs(a[i]) / most;
+                bar.setAttribute('y', 162 - height);
+                bar.setAttribute('height', height);
+            });
+            const q = name[1], where = q <= 20 ? `${name[0]}/${q}` : at.toFixed(2);
+            $('.verdict', lab).textContent = `Plucked at ${where} of the length. ` + (q === 2 ? 'All the even harmonics are missing.'
+                : q <= 10 ? `The harmonics ${q}, ${2 * q}, ${3 * q}, … are missing.`
+                    : at < 0.12 || at > 0.88 ? 'Near the end the high harmonics are strong, so the sound is bright.' : 'All of the first ten harmonics are present.');
+            $$('.places button', lab).forEach((b) => b.setAttribute('aria-pressed', name[0] === 1 && +b.dataset.at === q));
+        }
+
+        function pluck() {
+            stop();
+            // the bridge feels the slope of the string, so the n-th harmonic sounds with strength n times a_n
+            const loud = a.slice(0, 20).map((an, i) => (i + 1) * an), sum = loud.reduce((s, x) => s + Math.abs(x), 0);
+            tone(hertz(60), loud.map((x) => 1.6 * x / sum), 2.4, 0.22);
+            cancelAnimationFrame(frame);
+            if (still.matches) return;
+            hand.style.opacity = 0;
+            const start = performance.now();
+            const tick = (now) => {
+                const t = Math.min(1, (now - start) / 4000);
+                draw(t < 1 ? 4 * t : 0);
+                if (t < 1) frame = requestAnimationFrame(tick); else hand.style.opacity = 1;
+            };
+            frame = requestAnimationFrame(tick);
+        }
+
+        slider.addEventListener('input', () => place(Math.round(slider.value), 100));
+        slider.addEventListener('change', pluck);
+        $$('.places button', lab).forEach((b) => b.addEventListener('click', () => { place(1, +b.dataset.at); pluck(); }));
+        $('.pluck', lab).addEventListener('click', pluck);
+        place(1, 2);
+    })();
+
+
+    // ---- 2. harmonics of C4
+
+    (() => {
         const BASE = hertz(60);
-        const part = $('#part-harmonics'), list = $('.strings', part);
+        const part = $('#lab-harmonics'), keys = keyboard($('.keyboard', part), 60, 96), list = $('.strings', part);
         const ABOVE = {
             2: 'an octave', 3: 'a perfect fifth', 4: 'a perfect fourth', 5: 'a major third', 6: 'a minor third',
         };
@@ -178,7 +259,7 @@
             chosen = n;
             rows.forEach(({ row }, i) => row.setAttribute('aria-pressed', i + 1 === n));
             const key = near(n), cents = Math.round(1200 * Math.log2(n) - 100 * (key - 60));
-            light(new Map([[key, NAMES[mod(key)]]]));
+            keys.light(new Map([[key, NAMES[mod(key)]]]));
             $('.now', part).innerHTML = `<strong>Harmonic ${n}</strong> ${(n * BASE).toFixed(1)} Hz`;
             const where = cents === 0 ? `This is exactly the key ${keyName(key)}.`
                 : `The nearest key is ${keyName(key)}, and the harmonic is ${Math.abs(cents)} cents ${cents > 0 ? 'above' : 'below'} it.`;
@@ -188,24 +269,100 @@
             $('.verdict', part).textContent = `${step} ${where}`;
             if (play) {
                 pure(n * BASE);
-                flash(keys.get(key), 600);
+                flash(keys.keys.get(key), 600);
                 vibrate(n);
             }
         }
 
         $('.string-sound', part).addEventListener('click', () => { stop(); choose(chosen, true); });
-        $('.key-sound', part).addEventListener('click', () => { stop(); press(near(chosen), 1.7); });
+        $('.key-sound', part).addEventListener('click', () => { stop(); keys.press(near(chosen), 1.7); });
         $('.all', part).addEventListener('click', (e) => sequence(e.target, 8, () => 900, (i) => choose(i + 1, true)));
 
-        return () => { keyboard(60, 96); heard = () => {}; choose(chosen); };
+        choose(chosen);
     })();
 
 
-    // ---- 2. pure fifths around the octave
+    // ---- 3. the Pythagorean scale: the first n notes F, C, G, … and the steps between them
 
-    const fifths = (() => {
+    (() => {
+        const lab = $('#lab-scale'), svg = $('svg', lab), keys = keyboard($('.keyboard', lab), 60, 72), R = 176;
+        const LINE = ['F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯'];
+        const TWO = [2, 3, 5, 7, 12];
+        const WORDS = { '9/8': 'tone', '256/243': 'semitone', '32/27': 'minor third', '4/3': 'fourth', '3/2': 'fifth', '2187/2048': 'larger semitone' };
+        const COLOURS = ['#143a4a', '#9a2318', '#b9974a'];
+        let count = 7;
+
+        // b fifths above C, brought back into the octave: the ratio 3^b / 2^c
+        const note = (b) => { const c = Math.floor(b * Math.log2(3)); return { b, name: LINE[b + 1], value: 3 ** b / 2 ** c, key: 60 + mod(7 * b) }; };
+        const written = (value, b) => { const three = 3 ** Math.abs(b); return b < 0 ? `${Math.round(value * three)}/${three}` : `${three}/${Math.round(three / value)}`; };
+        const at = (turn, r) => [240 + r * Math.sin(2 * Math.PI * turn), 240 - r * Math.cos(2 * Math.PI * turn)];
+
+        const notes = () => Array.from({ length: count }, (_, i) => note(i - 1)).sort((x, y) => x.value - y.value);
+
+        function draw() {
+            const all = notes(), kinds = new Map();
+            all.forEach((n, i) => {
+                const next = all[i + 1] || { ...all[0], value: 2 * all[0].value };
+                n.step = written(next.value / n.value, next.b - n.b);
+                n.to = next.value;
+                const kind = kinds.get(n.step) || { size: next.value / n.value, times: 0 };
+                kind.times++;
+                kinds.set(n.step, kind);
+            });
+            const sizes = [...kinds].sort((x, y) => y[1].size - x[1].size);
+            const colour = (step) => COLOURS[sizes.findIndex(([s]) => s === step)];
+
+            svg.replaceChildren();
+            for (const n of all) {
+                const from = Math.log2(n.value), to = Math.log2(n.to), pad = 0.004;
+                const [a, b] = [at(from + pad, R), at(to - pad, R)];
+                make('path', { class: 'arc', d: `M${a}A${R} ${R} 0 ${to - from > 0.5 ? 1 : 0} 1 ${b}`, stroke: colour(n.step) }, svg);
+            }
+            for (const n of all) {
+                const turn = Math.log2(n.value), [x, y] = at(turn, R + 34), [u, v] = at(turn, R - 40);
+                const [cx, cy] = at(turn, R);
+                make('circle', { cx, cy, r: 11, class: 'dot' }, svg);
+                make('text', { x, y: y + 7, class: 'big' }, svg).textContent = n.name;
+                if (count <= 7) make('text', { x: u, y: v + 6, class: 'small' }, svg).textContent = n.value === 1 ? '1' : written(n.value, n.b);
+            }
+            keys.light(new Map(all.map((n) => [n.key, n.name])));
+
+            $('.now', lab).innerHTML = `<strong>${count} notes</strong> ${all.map((n) => n.name).join(' ')}`;
+            $('.steps', lab).innerHTML = sizes.map(([step, { size, times }], i) =>
+                `<li style="--colour: ${COLOURS[i]}"><b>${step}</b> ${Math.round(1200 * Math.log2(size))} cents, ${times === 1 ? 'once' : times + ' times'}${WORDS[step] ? ` (${WORDS[step]})` : ''}</li>`).join('');
+            $('.verdict', lab).textContent = { 5: 'Two sizes. This is a pentatonic scale.', 7: 'Two sizes. This is the C major scale.', 12: 'Two sizes. This is the chromatic scale.' }[count]
+                || (sizes.length === 2 ? 'Two sizes.' : 'Three sizes.');
+            $('.add', lab).textContent = count === 12 ? 'Back to 2 notes' : 'Add a fifth';
+            $$('.sizes button', lab).forEach((b) => b.setAttribute('aria-pressed', +b.textContent === count));
+        }
+
+        const sound = (n, up = 1) => { piano(hertz(60) * n.value * up); flash(keys.keys.get(up === 1 ? n.key : 72)); };
+        for (const n of TWO) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = n;
+            b.addEventListener('click', () => { stop(); count = n; draw(); });
+            $('.sizes', lab).append(b);
+        }
+        $('.add', lab).addEventListener('click', () => {
+            stop();
+            count = count === 12 ? 2 : count + 1;
+            draw();
+            sound(note(count - 2));
+        });
+        $('.play', lab).addEventListener('click', (e) => {
+            const all = notes();
+            sequence(e.target, all.length + 1, () => 340, (i) => (i < all.length ? sound(all[i]) : sound({ value: 1, key: 60 }, 2)));
+        });
+        draw();
+    })();
+
+
+    // ---- 4. pure fifths around the octave
+
+    (() => {
         const FIFTH = Math.log2(3 / 2), R = 186;
-        const part = $('#part-twelve-notes'), svg = $('svg', part);
+        const part = $('#lab-comma'), svg = $('svg', part);
         const at = (turn, r) => [240 + r * Math.sin(2 * Math.PI * turn), 240 - r * Math.cos(2 * Math.PI * turn)];
         const place = (k) => mod(k * FIFTH, 1);
         let count = 0;
@@ -234,8 +391,6 @@
                 make('circle', { cx, cy, r: count > 12 ? 5 : 8, class: k === count ? 'dot last' : 'dot' }, drawing);
             }
 
-            const key = 60 + Math.round(12 * turn);
-            light(new Map([[key, NAMES[mod(key)]]]));
             $('.now', part).innerHTML = `<strong>${count} ${count === 1 ? 'fifth' : 'fifths'}</strong>`;
             $('.verdict', part).textContent = count === 0 ? 'We start at C.'
                 : `We are ${Math.abs(miss).toFixed(1)} cents ${miss > 0 ? 'past' : 'short of'} C.`
@@ -243,10 +398,7 @@
             $('.add', part).disabled = count === 53;
             $('.gap-sound', part).disabled = count === 0;
             $$('.stops button', part).forEach((b) => b.setAttribute('aria-pressed', +b.textContent === count));
-            if (play) {
-                piano(hertz(60) * 2 ** turn);
-                flash(keys.get(key));
-            }
+            if (play) piano(hertz(60) * 2 ** turn);
         }
 
         $('.add', part).addEventListener('click', () => { stop(); count++; draw(true); });
@@ -260,15 +412,78 @@
         });
         $$('.stops button', part).forEach((b) => b.addEventListener('click', () => { stop(); count = +b.textContent; draw(true); }));
 
-        return () => { keyboard(60, 84); heard = () => {}; draw(); };
+        count = 12;
+        draw();
     })();
 
 
-    // ---- 3. the circle of fifths and scales
+    // ---- 5. where to put the comma
+
+    (() => {
+        const lab = $('#lab-tuning'), svg = $('svg', lab), R = 178;
+        const PURE = 1200 * Math.log2(3 / 2), THIRD = 1200 * Math.log2(5 / 4), COMMA = 12 * PURE - 8400;
+        const NOTE = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'E♭', 'B♭', 'F'];       // in the order of fifths
+        // which of the twelve fifths C–G, G–D, … are narrowed, and by how much of the comma
+        const TUNINGS = {
+            wolf: { narrow: { 8: 1 }, text: 'Pythagorean tuning. Eleven fifths are pure, and G♯ to E♭ takes the whole comma. It howls, so it is called the wolf.' },
+            four: { narrow: { 0: 1 / 4, 1: 1 / 4, 2: 1 / 4, 5: 1 / 4 }, text: 'A tuning described by Andreas Werckmeister in 1691. Four fifths take a quarter of the comma each. Every key can be used, and each has its own colour.' },
+            equal: { narrow: Object.fromEntries(NOTE.map((_, i) => [i, 1 / 12])), text: 'Equal temperament. Every fifth takes a twelfth of the comma, about 2 cents, and all keys sound the same.' },
+        };
+        let tuning = 'wolf', root = 0;
+
+        const size = (i) => PURE - COMMA * (TUNINGS[tuning].narrow[mod(i)] || 0);
+        const height = (i) => { let sum = 0; for (let k = 0; k < mod(i); k++) sum += size(k); return mod(sum, 1200); };
+        const up = (from, steps) => mod(height(from + steps) - height(from), 1200);
+        const at = (place, r) => [240 + r * Math.sin(Math.PI * place / 6), 240 - r * Math.cos(Math.PI * place / 6)];
+
+        const arcs = NOTE.map((_, i) => make('path', { class: 'arc', d: `M${at(i + 0.02, R)}A${R} ${R} 0 0 1 ${at(i + 0.98, R)}` }, svg));
+        const labels = NOTE.map((_, i) => { const [x, y] = at(i + 0.5, R - 40); return make('text', { x, y: y + 6 }, svg); });
+        const nodes = NOTE.map((name, i) => {
+            const g = make('g', { class: 'note', transform: `translate(${at(i, R)})`, tabindex: 0, role: 'button', 'aria-label': `Major chord on ${name}` }, svg);
+            make('circle', { r: 25 }, g);
+            make('text', { y: 7 }, g).textContent = name;
+            const pick = () => { stop(); root = i; draw(); chord(); };
+            g.addEventListener('click', pick);
+            g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+            return g;
+        });
+
+        function draw() {
+            NOTE.forEach((_, i) => {
+                const loss = PURE - size(i);
+                arcs[i].setAttribute('class', `arc ${loss < 0.01 ? 'pure' : loss > 20 ? 'wolf' : loss > 3 ? 'narrow' : 'slight'}`);
+                labels[i].textContent = Math.round(size(i));
+                nodes[i].classList.toggle('in', i === root || i === mod(root + 1) || i === mod(root + 4));
+                nodes[i].classList.toggle('first', i === root);
+            });
+            $('.verdict', lab).textContent = TUNINGS[tuning].text;
+            $('.now', lab).innerHTML = `<strong>Major chord on ${NOTE[root]}</strong>`;
+            const off = (value, pure) => { const d = value - pure; return Math.abs(d) < 0.05 ? 'pure' : `${Math.abs(d).toFixed(1)} cents ${d > 0 ? 'wider' : 'narrower'} than pure`; };
+            const fifth = up(root, 1), third = up(root, 4);
+            $('.sizes-list', lab).innerHTML = `<li>Fifth ${NOTE[root]} to ${NOTE[mod(root + 1)]}: <b>${fifth.toFixed(1)}</b>, ${off(fifth, PURE)}</li>`
+                + `<li>Third ${NOTE[root]} to ${NOTE[mod(root + 4)]}: <b>${third.toFixed(1)}</b>, ${off(third, THIRD)}</li>`;
+            $$('.tunings button', lab).forEach((b) => b.setAttribute('aria-pressed', b.dataset.tuning === tuning));
+        }
+
+        const play = (...cents) => { const base = hertz(60) * 2 ** ((height(root) > 700 ? height(root) - 1200 : height(root)) / 1200); cents.forEach((c) => piano(base * 2 ** (c / 1200), 2.8)); };
+        function chord() {
+            play(0, up(root, 4), up(root, 1));
+            [0, 4, 1].forEach((k) => flash(nodes[mod(root + k)], 700));
+        }
+        $('.chord-sound', lab).addEventListener('click', () => { stop(); chord(); });
+        $('.fifth-sound', lab).addEventListener('click', () => { stop(); play(0, up(root, 1)); [0, 1].forEach((k) => flash(nodes[mod(root + k)], 700)); });
+        $('.pure-sound', lab).addEventListener('click', () => { stop(); play(0, THIRD, PURE); });
+        $$('.tunings button', lab).forEach((b) => b.addEventListener('click', () => { stop(); tuning = b.dataset.tuning; draw(); }));
+        draw();
+    })();
+
+
+    // ---- 6. the circle of fifths and scales
 
     const circle = (() => {
         const R = 186;
-        const part = $('#part-circle-of-fifths'), svg = $('svg', part);
+        const part = $('#lab-circle'), svg = $('svg', part);
+        const keys = keyboard($('.keyboard', part), 60, 84, (note) => flash(nodes[note]));
         const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
 
         // Baig-e-Dani, from the pitch, onset and duration maps in the report. The origin is F♯4.
@@ -299,7 +514,7 @@
             const g = make('g', { class: 'note', tabindex: 0, role: 'button', 'aria-label': `Start on ${name}` }, svg);
             make('circle', { r: 27 }, g);
             make('text', { y: 7 }, g);
-            const pick = () => { stop(); if (kind !== 'melody') { first = x; show(); } press(60 + x); };
+            const pick = () => { stop(); if (kind !== 'melody') { first = x; show(); } keys.press(60 + x); };
             g.addEventListener('click', pick);
             g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
             return g;
@@ -355,8 +570,8 @@
             });
             outline(notes);
             const lit = new Map();
-            for (const m of keys.keys()) if (notes.has(mod(m))) lit.set(m, notes.get(mod(m)));
-            light(lit);
+            for (const m of keys.keys.keys()) if (notes.has(mod(m))) lit.set(m, notes.get(mod(m)));
+            keys.light(lit);
             $('.now', part).innerHTML = `<strong>${title()}</strong> ${[...notes.values()].join(' ')}`;
             $('.verdict', part).textContent = message || about();
             $$('.order button', part).forEach((b, i) => b.setAttribute('aria-pressed', (i === 0) === byFifths));
@@ -378,8 +593,8 @@
 
         function choose(name) {
             stop();
-            if (name === 'melody') { first = 6; keyboard(53, 77); }
-            else { if (kind === 'melody') first = 0; keyboard(60, 84); }
+            if (name === 'melody') { first = 6; keys.range(53, 77); }
+            else if (kind === 'melody') { first = 0; keys.range(60, 84); }
             kind = name;
             show();
         }
@@ -389,23 +604,113 @@
         $('.up', part).addEventListener('click', () => move(1));
         $('.down', part).addEventListener('click', () => move(-1));
         $('.play', part).addEventListener('click', (e) => {
-            if (kind === 'melody') return sequence(e.target, PITCH.length, (i) => 375 * (ONSET[i + 1] - ONSET[i]), (i) => press(66 + PITCH[i]));
+            if (kind === 'melody') return sequence(e.target, PITCH.length, (i) => 375 * (ONSET[i + 1] - ONSET[i]), (i) => keys.press(66 + PITCH[i]));
             const steps = [...scale().keys()].map((x) => mod(x - first)).concat(12);
-            sequence(e.target, steps.length, () => 360, (i) => press(60 + first + steps[i]));
+            sequence(e.target, steps.length, () => 360, (i) => keys.press(60 + first + steps[i]));
         });
 
         arrange(1);
-        return (scaleName) => {
-            heard = (note) => flash(nodes[note]);
-            choose(scaleName || kind);
-        };
+        choose('major');
+        return choose;
     })();
 
 
-    // ---- 4. chords on a torus
+    // ---- 7. transpositions, inversions and symmetries
 
-    const chords = (() => {
-        const part = $('#part-chords-on-a-torus'), svg = $('svg', part), canvas = $('canvas', part);
+    (() => {
+        const lab = $('#lab-groups'), svg = $('svg', lab), R = 178;
+        const KINDS = [
+            ['Major chord', [0, 4, 7], (r) => `${r} major`],
+            ['Augmented', [0, 4, 8], (r) => `${r} augmented`],
+            ['Diminished 7th', [0, 3, 6, 9], (r) => `${r} diminished seventh`],
+            ['Whole tone', [0, 2, 4, 6, 8, 10], (r) => `${r} whole tone scale`],
+            ['Major scale', [0, 2, 4, 5, 7, 9, 11], (r) => `${r} major scale`],
+            ['Minor chord', [0, 3, 7], (r) => `${r} minor`],
+        ];
+        // the 24 elements of the dihedral group, as [letter, n]
+        const GROUP = ['T', 'I'].flatMap((letter) => NAMES.map((_, n) => [letter, n]));
+        const act = ([letter, n], set) => new Set([...set].map((x) => mod(letter === 'T' ? x + n : n - x)));
+        const same = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
+        const at = (place, r) => [240 + r * Math.sin(Math.PI * place / 6), 240 - r * Math.cos(Math.PI * place / 6)];
+
+        let set = new Set([0, 4, 7]);
+
+        const mirrors = make('g', {}, svg);
+        const shape = make('path', { class: 'shape' }, svg);
+        const nodes = NAMES.map((name, x) => {
+            const g = make('g', { class: 'note', transform: `translate(${at(x, R)})`, tabindex: 0, role: 'button', 'aria-label': `Add or remove ${name}` }, svg);
+            make('circle', { r: 27 }, g);
+            make('text', { y: 7 }, g).textContent = name;
+            const pick = () => {
+                stop();
+                if (set.has(x) && set.size > 1) set.delete(x); else set.add(x);
+                draw();
+                if (set.has(x)) piano(hertz(60 + x));
+            };
+            g.addEventListener('click', pick);
+            g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+            return g;
+        });
+
+        function title() {
+            for (const [, notes, name] of KINDS) for (let r = 0; r < 12; r++) {
+                if (same(set, act(['T', r], new Set(notes)))) return name(NAMES[r]);
+            }
+            return 'Your own set';
+        }
+
+        function draw(before) {
+            const order = [...set].sort((a, b) => a - b);
+            shape.setAttribute('d', `M${order.map((x) => at(x, R).join(' ')).join('L')}Z`);
+            nodes.forEach((g, x) => g.classList.toggle('in', set.has(x)));
+            const fixed = GROUP.filter((g) => same(act(g, set), set));
+            mirrors.replaceChildren();
+            for (const [letter, n] of fixed) if (letter === 'I') {
+                const [x1, y1] = at(n / 2, 236), [x2, y2] = at(n / 2 + 6, 236);
+                make('line', { x1, y1, x2, y2, class: 'mirror' }, mirrors);
+            }
+            $('.now', lab).innerHTML = `<strong>${title()}</strong> ${order.map((x) => NAMES[x]).join(' ')}`;
+            const list = fixed.map(([letter, n]) => `<i>${letter}</i><sub>${n}</sub>`).join(' ');
+            $('.verdict', lab).innerHTML = (before || '') + (fixed.length === 1
+                ? 'Only the identity <i>T</i><sub>0</sub> fixes it, so it has 24 different copies.'
+                : `It has ${fixed.length} symmetries: ${list}. So it has 24/${fixed.length} = ${24 / fixed.length} different copies.`);
+            $$('.kinds button', lab).forEach((b, i) => b.setAttribute('aria-pressed', same(set, new Set(KINDS[i][1]))));
+        }
+
+        function sound(button) {
+            const order = [...set].sort((a, b) => a - b);
+            if (order.length < 5) {
+                stop();
+                order.forEach((x) => { piano(hertz(60 + x), 1.8); flash(nodes[x], 600); });
+            } else sequence(button, order.length, () => 260, (i) => { piano(hertz(60 + order[i])); flash(nodes[order[i]]); });
+        }
+
+        for (const [label, notes] of KINDS.slice(0, 5)) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = label;
+            b.addEventListener('click', () => { stop(); set = new Set(notes); draw(); });
+            $('.kinds', lab).append(b);
+        }
+        $$('.moves button', lab).forEach((b) => b.addEventListener('click', () => {
+            stop();
+            const move = [b.dataset.move[0], +b.dataset.move.slice(1)], old = title();
+            set = act(move, set);
+            const now = title(), sent = now === 'Your own set' ? '' : `<i>${move[0]}</i><sub>${move[1]}</sub> sends ${old} to ${now === old ? 'itself' : now}. `;
+            draw(sent);
+            const from = move[0] === 'T' ? `rotate(${-30 * move[1]}deg)` : 'scaleX(-1)';
+            if (!still.matches) shape.animate([{ transform: from }, { transform: move[0] === 'T' ? 'rotate(0deg)' : 'scaleX(1)' }], { duration: 600, easing: 'ease-in-out' });
+            if (set.size < 5) sound();
+        }));
+        $('.play', lab).addEventListener('click', (e) => sound(e.target));
+        draw();
+    })();
+
+
+    // ---- 8. chords on a torus
+
+    (() => {
+        const part = $('#lab-torus'), keys = keyboard($('.keyboard', part), 60, 84), svg = $('svg', part), canvas = $('canvas', part);
         const note = (i, j) => mod(7 * i + 4 * j);              // right is a fifth, up is a major third
         const flat = (i, j) => [44 + 120 * i + 60 * j, 356 - 104 * j];
         const minorOf = (x) => x + 12;                          // chords 0–11 are major, 12–23 are minor
@@ -535,7 +840,7 @@
             });
             const mine = notes(chord);
             dots.forEach(({ g, x }) => g.classList.toggle('in', mine.includes(x)));
-            light(new Map(voices.map((v) => [v, NAMES[mod(v)]])));
+            keys.light(new Map(voices.map((v) => [v, NAMES[mod(v)]])));
             $('.now', part).innerHTML = `<strong>${name(chord)}</strong> ${mine.map((x) => NAMES[x]).join(' ')}`;
             $('.verdict', part).textContent = message || 'Cross one of its three edges, or click any triangle.';
             $$('.cross button', part).forEach((b) => {
@@ -551,7 +856,7 @@
             voices = next;
             visited.add(to);
             show(message);
-            next.forEach((v) => { piano(hertz(v), 1.6); flash(keys.get(v), 500); });
+            next.forEach((v) => { piano(hertz(v), 1.6); flash(keys.keys.get(v), 500); });
         }
 
         function cross(move, count) {
@@ -572,33 +877,17 @@
         }));
         new ResizeObserver(paint).observe(canvas);
 
-        return () => { keyboard(60, 84); heard = () => {}; show(); };
+        show();
     })();
 
 
-    // ---- choosing a part; the address remembers it, so each part can be linked
-
-    const PARTS = { 'harmonics': harmonics, 'twelve-notes': fifths, 'circle-of-fifths': circle, 'chords-on-a-torus': chords };
-    const tabs = $$('.parts button');
-
-    function open(id, ...rest) {
-        stop();
-        $$('.part').forEach((p) => { p.hidden = p.id !== `part-${id}`; });
-        tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.part === id));
-        PARTS[id](...rest);
-    }
+    // ---- a link to #baig-e-dani opens the circle of fifths with the melody
 
     function follow() {
-        const id = location.hash.slice(1);
-        if (id === 'baig-e-dani') open('circle-of-fifths', 'melody');
-        else open(PARTS[id] ? id : 'harmonics');
+        if (location.hash !== '#baig-e-dani') return;
+        circle('melody');
+        $('#circle-of-fifths').scrollIntoView();
     }
-
-    tabs.forEach((t) => t.addEventListener('click', () => {
-        history.replaceState(null, '', `#${t.dataset.part}`);
-        open(t.dataset.part);
-    }));
     addEventListener('hashchange', follow);
     follow();
-    if (location.hash) page.scrollIntoView();
 })();
