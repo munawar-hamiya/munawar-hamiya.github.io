@@ -431,13 +431,16 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
 .steps li::before { content: ""; display: inline-block; width: 26px; height: 12px; margin-right: 12px; background: var(--colour); }
 #lab-scale .verdict { min-height: 1.6em; }
 .picture .rim { fill: none; stroke: var(--ink); stroke-width: 2.5; }
-.picture .spoke { stroke: #c4cec6; stroke-width: 1.5; }
-.picture .gap { fill: var(--red); opacity: 0.35; }
-.picture .chord { stroke: var(--ink); stroke-width: 1.5; opacity: 0.3; }
-.picture .chord.last { stroke: var(--red); stroke-width: 3; opacity: 1; }
+.picture .spoke { stroke: #8fa3a8; stroke-width: 1.5; stroke-dasharray: 3 5; }
+.picture .equal { fill: #eef1ea; stroke: var(--ink); stroke-width: 2.5; }
+.picture .gap { fill: var(--bamboo-deep); opacity: 0.75; }
+.picture .chord { stroke: var(--red); stroke-width: 2.5; opacity: 0.8; }
+.picture .many .chord { stroke-width: 1.5; opacity: 0.5; }
+.picture .chord.last, .picture .many .chord.last { stroke-width: 5; opacity: 1; }
+#lab-comma .dot { fill: var(--red); }
+#lab-comma .steps { margin-bottom: 20px; }
 .picture .dot { fill: var(--ink); }
 #lab-scale .dot { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
-.picture .dot.last { fill: var(--red); }
 .picture .arc.pure { stroke: var(--green); }
 .picture .arc.slight { stroke: #a3ae62; }
 .picture .arc.narrow { stroke: #cf9a3d; }
@@ -469,7 +472,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
 .net .fifth { stroke: var(--ink); stroke-width: 5; }
 .net .note { pointer-events: none; }
 .lab canvas { width: 100%; height: auto; aspect-ratio: 750 / 402; }
-.cross b { margin-right: 4px; }
+.cross b, .walks b { margin-right: 4px; }
+.step .text h3 { margin: 32px 0 10px; font-size: 1.375rem; font-stretch: 85%; line-height: 1.2; }
+.step .text > h3:first-child { margin-top: 0; }
+.step table { width: 100%; max-width: 40em; margin: 0 0 1rem; border-collapse: collapse; font-size: 1.0625rem; }
+.step th, .step td { padding: 8px 12px 8px 0; border-bottom: 1px solid #c4cec6; text-align: left; vertical-align: baseline; }
+.step th { border-color: var(--ink); }
 #lab-torus { align-items: start; }
 
 
@@ -515,6 +523,8 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
     .lab { grid-template-columns: minmax(0, 1fr); margin: 0 calc(-1 * var(--side)); padding: 24px var(--side) 28px; }
     .lab .controls button { padding: 0 15px; }
     .keyboard span { display: none; }
+    .step table { font-size: 0.9375rem; }
+    .step th, .step td { padding-right: 6px; }
     .strings button { grid-template-columns: 40px minmax(0, 1fr) 56px; }
     .critical button { width: 62px; }
     .critical button::after { left: 56px; width: 12px; }

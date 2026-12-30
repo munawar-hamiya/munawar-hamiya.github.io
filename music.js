@@ -58,7 +58,7 @@
 
     function stop() {
         clearTimeout(timer);
-        if (running) running.button.textContent = running.label;
+        if (running) running.button.innerHTML = running.label;
         running = null;
     }
 
@@ -67,7 +67,7 @@
         const again = running?.button === button;
         stop();
         if (again) return;
-        running = { button, label: button.textContent };
+        running = { button, label: button.innerHTML };
         button.textContent = 'Stop';
         const next = (i) => {
             if (i === count) return stop();
@@ -373,10 +373,12 @@
             make('text', { x, y: y + 6 }, svg).textContent = name;
         });
         make('circle', { cx: 240, cy: 240, r: R, class: 'rim' }, svg);
+        NAMES.forEach((_, i) => { const [cx, cy] = at(i / 12, R); make('circle', { cx, cy, r: 9, class: 'equal' }, svg); });
         const drawing = make('g', {}, svg);
 
         function draw(play) {
             drawing.replaceChildren();
+            drawing.classList.toggle('many', count > 12);
             const turn = place(count), miss = 1200 * (turn > 0.5 ? turn - 1 : turn);
             if ([5, 12, 41, 53].includes(count)) {
                 const [a, b] = [at(0, R), at(turn, R)];
@@ -388,7 +390,7 @@
             }
             for (let k = 0; k <= count; k++) {
                 const [cx, cy] = at(place(k), R);
-                make('circle', { cx, cy, r: count > 12 ? 5 : 8, class: k === count ? 'dot last' : 'dot' }, drawing);
+                make('circle', { cx, cy, r: k === count ? 8 : count > 12 ? 4 : 6, class: 'dot' }, drawing);
             }
 
             $('.now', part).innerHTML = `<strong>${count} ${count === 1 ? 'fifth' : 'fifths'}</strong>`;
@@ -865,15 +867,26 @@
             const kept = old.filter((x) => mine.includes(x)).map((x) => NAMES[x]);
             const size = Math.abs(mod(won - lost + 6) - 6);
             const text = `We keep ${kept.join(' and ')}, and ${NAMES[lost]} moves by ${size === 1 ? 'a semitone' : 'a whole tone'} to ${NAMES[won]}.`;
-            go(to, lead(chord, to), count ? `Chord ${count} of 24. ${text}` : text);
+            go(to, lead(chord, to), count ? `${count} ${text}` : text);
         }
 
         $$('.cross button', part).forEach((b) => b.addEventListener('click', () => { stop(); cross(b.dataset.move); }));
-        $('.walk', part).addEventListener('click', (e) => sequence(e.target, 25, () => 750, (i) => {
-            if (i === 0) { visited = new Set(); return go(0, [60, 64, 67], 'Chord 1 of 24. We alternate R and L.'); }
-            if (i < 24) return cross(i % 2 ? 'R' : 'L', i + 1);
-            cross('L');
-            $('.verdict', part).textContent = 'Back at C major. The path crossed all 24 triangles once and closed up.';
+        // Two moves in turn: an orbit of the subgroup they generate. The loop closes only because of a comma.
+        const WALKS = {
+            PL: [6, '128/125, about 41 cents,'],
+            PR: [8, '648/625, about 63 cents,'],
+            RL: [24, 'a Pythagorean comma, about 23 cents,'],
+        };
+        $$('.walks button', part).forEach((b) => b.addEventListener('click', () => {
+            const moves = b.dataset.walk, [length, comma] = WALKS[moves], home = chord;
+            sequence(b, length + 1, () => 750, (i) => {
+                if (i === 0) {
+                    visited = new Set();
+                    return go(home, voices, `Chord 1 of ${length}. We use ${moves[0]} and ${moves[1]} in turn.`);
+                }
+                cross(moves[(i - 1) % 2], i < length && `Chord ${i + 1} of ${length}.`);
+                if (i === length) $('.verdict', part).textContent = `Back at ${name(home)} after ${length} chords. In pure tuning we would now be ${comma} away from the start.`;
+            });
         }));
         new ResizeObserver(paint).observe(canvas);
 
